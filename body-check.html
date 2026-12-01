@@ -11,12 +11,26 @@
 <style>body{margin:0;background:#F5F0E8;font-family:'Noto Sans KR',sans-serif;color:#26251F;line-height:1.7;word-break:keep-all}a{color:#2E3A2F}*{box-sizing:border-box}</style>
 </head>
 <body>
-<header style="position:sticky;top:0;z-index:10;background:#F5F0E8;border-bottom:1px solid #E0D6C6">
-  <div style="max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
-    <a href="./" style="text-decoration:none;display:flex;flex-direction:column;line-height:1.2"><span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.08em;color:#2E3A2F">HEALTHBOY GYM · PT &amp; PILAGIRL</span><span style="font-size:12px;color:#625B50">헬스보이짐앤필라걸 망포점</span></a>
-    <a href="./" style="font-size:14px;text-decoration:none;border:1px solid #2E3A2F;border-radius:999px;padding:10px 18px">← 홈으로</a>
-  </div>
-</header>
+<style>
+.ck-nav{position:sticky;top:0;z-index:20;background:rgba(245,240,232,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #E0D6C6}
+.ck-nav-in{max-width:1240px;margin:0 auto;padding:10px 24px 6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.ck-logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.2;flex:1 1 0;min-width:0}
+.ck-logo b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;letter-spacing:.06em;color:#2E3A2F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-logo span{font-size:12px;color:#625B50}
+.ck-links{order:3;flex:1 1 100%;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 4px}
+.ck-links::-webkit-scrollbar{display:none}
+.ck-links a{flex:0 0 auto;text-decoration:none;color:#26251F;font-size:14px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.ck-links a:hover{background:#EBE3D6}
+.ck-links a.ck-on{background:#2E3A2F;color:#F5F0E8}
+.ck-cta{flex:0 0 auto;text-decoration:none;background:#2E3A2F;color:#F5F0E8!important;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+@media (max-width:700px){.ck-nav-in{padding:8px 16px 6px;gap:6px 10px}.ck-logo b{font-size:15px}.ck-logo span{font-size:11px}.ck-cta{font-size:13px;padding:8px 14px}.ck-links{margin:0 -16px;padding:0 8px}.ck-links a{font-size:13px;padding:6px 10px}}
+</style>
+<header class="ck-nav"><div class="ck-nav-in">
+<a class="ck-logo" href="./"><b>HEALTHBOY GYM · PT &amp; PILAGIRL</b><span>헬스보이짐앤필라걸 망포점</span></a>
+<nav class="ck-links" aria-label="전체 메뉴"><a href="./">홈</a><a href="coaches.html">강사진</a><a href="programs.html">운동 프로그램</a><a href="reviews.html">회원 후기</a><a href="faq.html">자주 묻는 질문</a><a href="location.html">시설·오시는 길</a><a href="check.html" aria-current="page" class="ck-on">내 몸 알아보기</a><a href="pilates.html">필라테스 사전 상담</a></nav>
+<a class="ck-cta" href="https://pf.kakao.com/_LEXxaG/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
+</div></header>
+<script>(function(){try{var n=document.querySelector(".ck-links"),o=n&&n.querySelector(".ck-on");if(o&&n.scrollWidth>n.clientWidth)n.scrollLeft=o.offsetLeft-n.offsetLeft-24;}catch(e){}})();</script>
 <div id="dc-root"></div>
 <template id="dc-tpl">
 <div>
@@ -129,12 +143,26 @@
           </sc-for>
         </div>
         <div style="display: flex; flex-direction: column; gap: 10px">
-          <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">STEP 3 · 언제 불편하세요? (상담 때 함께 알려주세요)</p>
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">STEP 3 · 언제 불편하세요? (여러 개 골라도 돼요)</p>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
             <sc-for list="{{situations}}" as="w" hint-placeholder-count="6">
-              <span style="border: 1px solid #B9AE9C; border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #26251F; background: #F5F0E8">{{w.text}}</span>
+              <sc-if value="{{w.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{w.pick}}" aria-pressed="true" style="min-height: 40px; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; background: #2E3A2F; color: #F5F0E8; border: 1px solid #2E3A2F">{{w.text}}</button></sc-if>
+              <sc-if value="{{w.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{w.pick}}" aria-pressed="false" style="min-height: 40px; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C">{{w.text}}</button></sc-if>
             </sc-for>
           </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">STEP 4 · 지금 통증은 어느 정도예요? (1~5)</p>
+          <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 560px">
+            <sc-for list="{{painLevels}}" as="pl" hint-placeholder-count="5">
+              <sc-if value="{{pl.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pl.pick}}" aria-pressed="true" aria-label="{{pl.aria}}" style="min-height: 64px; padding: 8px 4px; border-radius: 14px; font-family: inherit; cursor: pointer; background: {{pl.color}}; color: #FFFFFF; border: 1px solid {{pl.color}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><b style="font-size: 20px; line-height: 1">{{pl.n}}</b><span style="font-size: 11px; line-height: 1.3">{{pl.short}}</span></button></sc-if>
+              <sc-if value="{{pl.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{pl.pick}}" aria-pressed="false" aria-label="{{pl.aria}}" style="min-height: 64px; padding: 8px 4px; border-radius: 14px; font-family: inherit; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><b style="font-size: 20px; line-height: 1">{{pl.n}}</b><span style="font-size: 11px; line-height: 1.3; color: #625B50">{{pl.short}}</span></button></sc-if>
+            </sc-for>
+          </div>
+          <p style="margin: 0; color: #625B50; font-size: 14px">{{painNote}}</p>
+          <sc-if value="{{painHigh}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font-size: 14px; color: #8A3B22; background: #F7E6DC; border-radius: 12px; padding: 10px 14px">통증이 4~5단계이거나 저림·붓기가 함께 있다면, 운동 전에 병원 진료를 먼저 받아 보시길 권해요. 진료 결과를 상담 때 알려주시면 그에 맞춰 안내해 드릴게요.</p>
+          </sc-if>
         </div>
       </div>
       </sc-if>
@@ -243,6 +271,21 @@
       </div>
       </sc-if>
 
+      <div id="send-kakao" style="background: #2E3A2F; color: #F5F0E8; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; color: #D9B99B">SEND TO KAKAO</p>
+        <h4 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 500; font-size: 22px; line-height: 1.5; color: #F5F0E8">고른 내용으로 카카오톡 상담하기</h4>
+        <p style="margin: 0; font-size: 14px; color: #D8D0C2">{{sendLead}}</p>
+        <details style="background: rgba(245,240,232,.08); border-radius: 14px; padding: 12px 16px"><summary style="cursor: pointer; font-size: 14px; color: #F5F0E8">보낼 내용 미리보기</summary><pre style="margin: 10px 0 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.7; color: #F5F0E8">{{sendText}}</pre></details>
+        <button type="button" onClick="{{sendKakao}}" style="align-self: flex-start; min-height: 52px; padding: 14px 26px; border-radius: 999px; border: 0; background: #FEE500; color: #191919; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">카카오톡으로 상담 보내기</button>
+        <sc-if value="{{sendShowMsg}}" hint-placeholder-val="{{ false }}">
+          <p role="status" style="margin: 0; font-size: 14px; color: #FEE500">{{sendMsg}}</p>
+        </sc-if>
+        <sc-if value="{{sendShowBox}}" hint-placeholder-val="{{ false }}">
+          <textarea readonly rows="7" aria-label="상담 내용" style="width: 100%; border-radius: 12px; border: 0; padding: 12px; font-family: inherit; font-size: 14px; line-height: 1.6; color: #26251F; background: #F5F0E8">{{sendText}}</textarea>
+        </sc-if>
+        <p style="margin: 0; font-size: 12px; color: #B9AE9C">상담 채팅방이 열리면 붙여넣기 후 전송해 주세요. 전송해야 상담이 접수돼요. 보낸 내용은 운동 상담에만 사용해요 (<a href="privacy.html" style="color: #D9B99B">개인정보처리방침</a>).</p>
+      </div>
+
       <p style="margin: 0; font-size: 13px; color: #625B50; border-top: 1px solid #D6CBB8; padding-top: 18px">이 내용은 운동 상담을 돕기 위한 교육용 정보예요. 자세나 부위만으로 근육의 약화·단축이나 통증 원인을 진단할 수 없어요. 갑작스러운 심한 통증, 저림·감각 저하, 다친 뒤 붓기가 있다면 의료기관 진료를 먼저 받아주세요.</p>
     </div>
   </section>
@@ -252,7 +295,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { turn: 0, auto: true, tab: 'move', area: 'shoulder', side: 'R', view: 'front', postures: [], goals: [], level: 'none' };
+    this.state = { turn: 0, auto: true, tab: 'move', area: 'shoulder', side: 'R', view: 'front', postures: [], goals: [], level: 'none', sits: [], pain: 0, moveTouched: false, levelTouched: false, sent: '' };
     var me = this, reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     if (reduce) this.state.auto = false;
@@ -335,7 +378,7 @@ class Component extends DCLogic {
     ];
     var areas = areaData.map(function (a) {
       var on = st.area === a.id;
-      return { label: a.label, on: on, off: !on, pick: function () { self.setState({ area: a.id }); } };
+      return { label: a.label, on: on, off: !on, pick: function () { self.setState({ area: a.id, moveTouched: true, sent: '' }); } };
     });
     var cur = areaData.filter(function (a) { return a.id === st.area; })[0] || areaData[1];
     var IMG = {"knee_L_acl": "images/hb/knee_L_acl.jpg", "knee_R_acl": "images/hb/knee_R_acl.jpg", "knee_B_acl": "images/hb/knee_B_acl.jpg", "knee_L_pcl": "images/hb/knee_L_pcl.jpg", "knee_R_pcl": "images/hb/knee_R_pcl.jpg", "knee_B_pcl": "images/hb/knee_B_pcl.jpg", "ankle_B_back": "images/hb/ankle_B_back.jpg", "ankle_B_front": "images/hb/ankle_B_front.jpg", "ankle_B_lateral": "images/hb/ankle_B_lateral.jpg", "ankle_B_medial": "images/hb/ankle_B_medial.jpg", "ankle_L_back": "images/hb/ankle_L_back.jpg", "ankle_L_front": "images/hb/ankle_L_front.jpg", "ankle_L_lateral": "images/hb/ankle_L_lateral.jpg", "ankle_L_medial": "images/hb/ankle_L_medial.jpg", "ankle_R_back": "images/hb/ankle_R_back.jpg", "ankle_R_front": "images/hb/ankle_R_front.jpg", "ankle_R_lateral": "images/hb/ankle_R_lateral.jpg", "ankle_R_medial": "images/hb/ankle_R_medial.jpg", "body": "images/hb/body.jpg", "chest_L_front": "images/hb/chest_L_front.jpg", "chest_L_lateral": "images/hb/chest_L_lateral.jpg", "chest_R_front": "images/hb/chest_R_front.jpg", "chest_R_lateral": "images/hb/chest_R_lateral.jpg", "hip_B_back": "images/hb/hip_B_back.jpg", "hip_B_medial": "images/hb/hip_B_medial.jpg", "hip_B_front": "images/hb/hip_B_front.jpg", "hip_B_lateral": "images/hb/hip_B_lateral.jpg", "hip_L_front": "images/hb/hip_L_front.jpg", "hip_R_front": "images/hb/hip_R_front.jpg", "knee_B_back": "images/hb/knee_B_back.jpg", "knee_B_front": "images/hb/knee_B_front.jpg", "knee_B_lateral": "images/hb/knee_B_lateral.jpg", "knee_B_medial": "images/hb/knee_B_medial.jpg", "knee_L_back": "images/hb/knee_L_back.jpg", "knee_L_front": "images/hb/knee_L_front.jpg", "knee_L_lateral": "images/hb/knee_L_lateral.jpg", "knee_L_medial": "images/hb/knee_L_medial.jpg", "knee_R_back": "images/hb/knee_R_back.jpg", "knee_R_front": "images/hb/knee_R_front.jpg", "knee_R_lateral": "images/hb/knee_R_lateral.jpg", "knee_R_medial": "images/hb/knee_R_medial.jpg", "low_L_back": "images/hb/low_L_back.jpg", "low_L_front": "images/hb/low_L_front.jpg", "low_L_lateral": "images/hb/low_L_lateral.jpg", "low_L_medial": "images/hb/low_L_medial.jpg", "low_R_back": "images/hb/low_R_back.jpg", "low_R_front": "images/hb/low_R_front.jpg", "low_R_lateral": "images/hb/low_R_lateral.jpg", "low_R_medial": "images/hb/low_R_medial.jpg", "neck_B_back": "images/hb/neck_B_back.jpg", "neck_B_front": "images/hb/neck_B_front.jpg", "neck_B_lateral": "images/hb/neck_B_lateral.jpg", "neck_B_medial": "images/hb/neck_B_medial.jpg", "shoulder_B_back": "images/hb/shoulder_B_back.jpg", "shoulder_B_lateral": "images/hb/shoulder_B_lateral.jpg", "shoulder_B_medial": "images/hb/shoulder_B_medial.jpg", "shoulder_L_back": "images/hb/shoulder_L_back.jpg", "shoulder_L_front": "images/hb/shoulder_L_front.jpg", "shoulder_L_lateral": "images/hb/shoulder_L_lateral.jpg", "shoulder_L_medial": "images/hb/shoulder_L_medial.jpg", "shoulder_R_back": "images/hb/shoulder_R_back.jpg", "shoulder_R_front": "images/hb/shoulder_R_front.jpg", "shoulder_R_lateral": "images/hb/shoulder_R_lateral.jpg", "shoulder_R_medial": "images/hb/shoulder_R_medial.jpg", "upper_L_back": "images/hb/upper_L_back.jpg", "upper_L_medial": "images/hb/upper_L_medial.jpg", "upper_R_back": "images/hb/upper_R_back.jpg", "upper_R_medial": "images/hb/upper_R_medial.jpg", "wrist_L_back": "images/hb/wrist_L_back.jpg", "wrist_L_front": "images/hb/wrist_L_front.jpg", "wrist_L_radial": "images/hb/wrist_L_radial.jpg", "wrist_L_ulnar": "images/hb/wrist_L_ulnar.jpg", "wrist_R_back": "images/hb/wrist_R_back.jpg", "wrist_R_front": "images/hb/wrist_R_front.jpg", "wrist_R_radial": "images/hb/wrist_R_radial.jpg", "wrist_R_ulnar": "images/hb/wrist_R_ulnar.jpg", "elbow_L_back": "images/hb/elbow_L_back.jpg", "elbow_L_front": "images/hb/elbow_L_front.jpg", "elbow_L_lateral": "images/hb/elbow_L_lateral.jpg", "elbow_L_medial": "images/hb/elbow_L_medial.jpg", "hip_L_back": "images/hb/hip_L_back.jpg", "hip_L_lateral": "images/hb/hip_L_lateral.jpg", "hip_L_medial": "images/hb/hip_L_medial.jpg", "hip_R_back": "images/hb/hip_R_back.jpg", "hip_R_lateral": "images/hb/hip_R_lateral.jpg", "neck_L_back": "images/hb/neck_L_back.jpg", "neck_L_front": "images/hb/neck_L_front.jpg", "neck_L_lateral": "images/hb/neck_L_lateral.jpg", "neck_L_medial": "images/hb/neck_L_medial.jpg", "neck_R_back": "images/hb/neck_R_back.jpg", "neck_R_front": "images/hb/neck_R_front.jpg", "neck_R_lateral": "images/hb/neck_R_lateral.jpg", "neck_R_medial": "images/hb/neck_R_medial.jpg", "elbow_R_front": "images/hb/elbow_R_front.jpg", "elbow_R_back": "images/hb/elbow_R_back.jpg", "elbow_R_medial": "images/hb/elbow_R_medial.jpg", "elbow_R_lateral": "images/hb/elbow_R_lateral.jpg", "elbow_B_front": "images/hb/elbow_B_front.jpg", "elbow_B_back": "images/hb/elbow_B_back.jpg", "elbow_B_medial": "images/hb/elbow_B_medial.jpg", "elbow_B_lateral": "images/hb/elbow_B_lateral.jpg", "hip_R_medial": "images/hb/hip_R_medial.jpg", "shoulder_B_front": "images/hb/shoulder_B_front.jpg"};
@@ -369,13 +412,13 @@ class Component extends DCLogic {
     if (!imgs.length && IMG[pre + '_' + side]) { imgs = [{ src: IMG[pre + '_' + side], cap: sideName[side] + ' · 4방향 한눈에' }]; imgNote = '이 방향 그림은 준비 중이라 4방향 정리 그림으로 보여드려요.'; }
     imgs = imgs.map(function (x) { return { src: x.src, cap: x.cap, alt: cur.label + ' 근육 그림 · ' + x.cap }; });
     var sides = ['L', 'R', 'B'].map(function (sd) {
-      return { label: sideName[sd], on: side === sd, off: side !== sd, pick: function () { self.setState({ side: sd }); } };
+      return { label: sideName[sd], on: side === sd, off: side !== sd, pick: function () { self.setState({ side: sd, moveTouched: true, sent: '' }); } };
     });
     var views = vlist.map(function (v) {
       return { label: v[1], on: view === v[0], off: view !== v[0], pick: function () { self.setState({ view: v[0] }); } };
     });
     var moreSrc = IMG[pre + '_more'] || '';
-    var situations = ['아침에 일어날 때', '오래 앉아 있다 일어날 때', '오래 서 있거나 걸을 때', '계단 오르내릴 때', '팔을 들어 올릴 때', '물건을 들 때', '운동 중', '운동 다음 날', '잘 때 · 돌아누울 때', '가만히 있어도'].map(function (x) { return { text: x }; });
+    var situations = ['아침에 일어날 때', '오래 앉아 있다 일어날 때', '오래 서 있거나 걸을 때', '계단 오르내릴 때', '팔을 들어 올릴 때', '물건을 들 때', '운동 중', '운동 다음 날', '잘 때 · 돌아누울 때', '가만히 있어도'].map(function (x) { var on = st.sits.indexOf(x) !== -1; return { text: x, on: on, off: !on, pick: function () { self.setState({ sits: toggle(st.sits, x), moveTouched: true, sent: '' }); } }; });
 
     var postureData = [
       { id: 'fhp', label: '거북목', sign: '옆에서 봤을 때 귀가 어깨보다 앞으로 나와 있어요.', tight: '상부승모근 · 견갑거근 · 후두하근 · 흉쇄유돌근', weak: '심부목굴곡근 · 하부승모근', test: '벽에 등을 대고 섰을 때, 턱을 들지 않고 뒤통수가 벽에 닿는지 확인해 보세요.' },
@@ -423,16 +466,75 @@ class Component extends DCLogic {
     ];
     var levels = levelData.map(function (v) {
       var on = st.level === v.id;
-      return { label: v.label, on: on, off: !on, pick: function () { self.setState({ level: v.id }); } };
+      return { label: v.label, on: on, off: !on, pick: function () { self.setState({ level: v.id, levelTouched: true, sent: '' }); } };
     });
     var levelNote = (levelData.filter(function (v) { return v.id === st.level; })[0] || levelData[0]).note;
+
+
+    var PAIN = [
+      { n: 1, short: '거의 없음', long: '거의 안 아파요', color: '#6E8B5E' },
+      { n: 2, short: '조금', long: '조금 불편해요', color: '#8E9A4F' },
+      { n: 3, short: '신경 쓰임', long: '신경 쓰일 정도예요', color: '#C08A3E' },
+      { n: 4, short: '많이', long: '일상이 힘들 정도예요', color: '#B5653A' },
+      { n: 5, short: '아주 심함', long: '너무 아파요', color: '#9A3B2A' }
+    ];
+    var painLevels = PAIN.map(function (p) {
+      var on = st.pain === p.n;
+      return { n: p.n, short: p.short, color: p.color, aria: '통증 ' + p.n + '단계 · ' + p.long, on: on, off: !on, pick: function () { self.setState({ pain: on ? 0 : p.n, moveTouched: true, sent: '' }); } };
+    });
+    var painCur = PAIN.filter(function (p) { return p.n === st.pain; })[0];
+    var painNote = painCur ? (painCur.n + '단계 · ' + painCur.long) : '1은 거의 안 아픈 정도, 5는 아주 심한 정도예요. 다시 누르면 선택이 풀려요.';
+    var painHigh = st.pain >= 4;
+
+    var sideTxt = { L: '왼쪽', R: '오른쪽', B: '양쪽' };
+    var L = ['[헬스보이짐앤필라걸 망포점 · 내 몸 알아보기 상담]', ''];
+    var any = false;
+    if (st.moveTouched) {
+      any = true;
+      L.push('■ 불편한 부위: ' + cur.label + ' (' + (sideTxt[st.side] || '') + ')');
+      if (st.sits.length) L.push('■ 불편한 때: ' + st.sits.join(', '));
+      if (painCur) L.push('■ 통증 강도: ' + painCur.n + ' / 5 (' + painCur.long + ')');
+    }
+    var pNames = postureData.filter(function (b) { return st.postures.indexOf(b.id) !== -1; }).map(function (b) { return b.label; });
+    if (pNames.length) { any = true; L.push('■ 체형 체크: ' + pNames.join(', ')); }
+    var gNames = goalData.filter(function (g) { return st.goals.indexOf(g.id) !== -1; }).map(function (g) { return g.label; });
+    if (gNames.length) { any = true; L.push('■ 필라테스 목표: ' + gNames.join(', ')); }
+    if (gNames.length || st.levelTouched) {
+      any = true;
+      L.push('■ 필라테스 경험: ' + ((levelData.filter(function (v) { return v.id === st.level; })[0] || levelData[0]).label));
+    }
+    if (!any) L.push('홈페이지 보고 상담 받고 싶어요.');
+    L.push('', '상담 가능한 시간과 방법 안내 부탁드려요.');
+    var sendText = L.join('\n');
+    var sendLead = any ? '지금까지 고른 내용이 상담 메시지로 정리됐어요. 버튼을 누르면 내용이 복사되고 망포점 카카오톡 채널이 열려요.' : '위에서 부위·통증·체형·필라테스 목표를 고르면 그 내용이 상담 메시지로 정리돼요. 고르지 않아도 바로 상담을 보낼 수 있어요.';
+    var KAKAO = 'https://pf.kakao.com/_LEXxaG/chat';
+    function sendKakao() {
+      var t = sendText, done = false;
+      function ok() { if (!done) { done = true; self.setState({ sent: 'copied' }); } }
+      function fail() { if (!done) { done = true; self.setState({ sent: 'fail' }); } }
+      try {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fallbackCopy);
+        else fallbackCopy();
+      } catch (e) { fallbackCopy(); }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+          document.body.appendChild(ta); ta.select(); var r = document.execCommand('copy'); document.body.removeChild(ta);
+          r ? ok() : fail();
+        } catch (e) { fail(); }
+      }
+      try { var w = window.open(KAKAO, '_blank'); if (w) w.opener = null; } catch (e) {}
+    }
+    var sendShowMsg = st.sent === 'copied' || st.sent === 'fail';
+    var sendMsg = st.sent === 'copied' ? '✓ 상담 내용이 복사됐어요. 카카오톡 채팅방에 붙여넣고 전송해 주세요. 창이 안 열렸다면 아래 내용을 복사해 보내주세요.' : '자동 복사가 안 됐어요. 아래 내용을 길게 눌러 복사한 뒤 카카오톡 채팅방에 보내주세요.';
+    var sendShowBox = sendShowMsg;
 
     var TURN = ['images/hb/x_061b0869a5e6aeb146e3a814a77fc78d.jpg', 'images/hb/x_b8d6c853e62d2b3d0ba547f523768726.jpg', 'images/hb/x_ddfb48a8ea69b8fb3d7c9403b301983e.jpg', 'images/hb/x_8fbc35d7ee2235e0d7a3a6b81d0a27df.jpg', 'images/hb/x_c40b0629bfbd9667c56c83d9cc1d24c4.jpg', 'images/hb/x_12bd7f831cc29671b05581f51a7fd0c3.jpg', 'images/hb/x_12768066f45631b1e7c9117a5e860de3.jpg', 'images/hb/x_f6ef0a53b5ed2941a9fd19237187baa8.jpg'];
     var TURN_LAB = ['정면', '사선 앞', '옆', '사선 뒤', '뒤', '사선 뒤', '옆', '사선 앞'];
     var turn = ((st.turn || 0) % 8 + 8) % 8;
     var spinDots = TURN.map(function (_, n) { return { on: n === turn, off: n !== turn, label: TURN_LAB[n] + ' ' + (n * 45) + '°', pick: function () { self.setState({ turn: n, auto: false }); } }; });
     var teachers = [{"role": "지점장", "name": "정호균", "photo": "images/hb/x_e41885affd7874f4675a007278bd3bf8.jpg", "tags": "보디빌딩 · 필라테스 · 체형교정", "top": [{"text": "헬스보이짐 망포점 지점장"}, {"text": "대한필라테스협회 필라테스 자격증 취득"}, {"text": "MUSA 수원·안양 보디빌딩 체급 1위"}, {"text": "기능해부학"}, {"text": "SMFR 자가근막이완"}], "more": [{"text": "어깨 공작소 2기 교육 수료"}, {"text": "바디트리 운동 조절 바디빌딩 교육 이수"}, {"text": "SLT 체형교정·컨디셔닝케어"}, {"text": "나바코리아 NF 보디빌딩 2위"}, {"text": "나바코리아 AOC 보디빌딩 TOP6"}, {"text": "NPC 리저널서울 보디빌딩 체급 3위"}, {"text": "PCA 용인 보디빌딩 체급 1위"}, {"text": "MUSA 수원 클래식 피지크 체급 1위"}], "hasMore": true, "moreCount": 8}, {"role": "PT 팀장", "name": "박세윤", "photo": "images/hb/x_8368711d522adc863b78a651c62425e0.jpg", "tags": "필라테스 · 체형평가 · 산전/산후 필라테스", "top": [{"text": "헬스보이짐 망포점 PT팀장"}, {"text": "헬스보이짐 수내점·수지점 PT팀장"}, {"text": "스포츠 건강관리 전공"}, {"text": "휴먼케어 필라테스 지도자 취득"}, {"text": "생활스포츠지도사 2급 (보디빌딩)"}], "more": [{"text": "기능해부학 자격증"}, {"text": "체형평가 과정 수료"}, {"text": "MER 과정 수료"}, {"text": "MIT 과정 수료"}, {"text": "기능성 트레이닝 과정 수료"}, {"text": "골프 필라테스 과정 수료"}, {"text": "산전/산후 필라테스 자격증"}, {"text": "스포츠 마사지/테이핑 자격증"}], "hasMore": true, "moreCount": 8}, {"role": "TRAINER", "name": "양재영", "photo": "images/hb/x_fe74101049dbf037e583e5e1b1da9a80.jpg", "tags": "파워리프팅 · 기능해부학 · 수영", "top": [{"text": "FISAF Certified Personal Trainer 1급 (FISAF KOREA)"}, {"text": "IPF Powerlifting Personal Trainer (FISAF KOREA)"}, {"text": "FISAF Functional Anatomy (FISAF KOREA)"}, {"text": "수원 NPCA 퍼스트 타이머 4위 · 노비스 4위"}, {"text": "라이프가드 (대한협회)"}], "more": [{"text": "헬스보이짐 신봉점 트레이너"}, {"text": "제이앤피코퍼레이션 수영강사"}, {"text": "와이풀와이에스씨 수영강사"}, {"text": "아쿠아스타 수영강사"}], "hasMore": true, "moreCount": 4}, {"role": "TRAINER", "name": "김연지", "photo": "images/hb/x_6ba06090267ca9ebb16ee61af5afc2ed.jpg", "tags": "필라테스 · 근막이완 · 컨디셔닝", "top": [{"text": "헬스보이짐 망포점 트레이너"}, {"text": "헬스보이짐 평택역점 트레이너"}, {"text": "체육학 전공"}, {"text": "휴먼케어 필라테스 지도자 과정 수료"}, {"text": "기능해부학 교육 수료"}], "more": [{"text": "패시브 스트레칭"}, {"text": "대한적십자 응급처치(CPR/AED) 수료"}, {"text": "CFA 컨디셔닝케어 교육 수료"}, {"text": "베이스텀 근막이완 교육 수료"}, {"text": "SLT 근육 이완 테크닉(Muscle Release Techniques) 교육 수료"}], "hasMore": true, "moreCount": 5}, {"role": "TRAINER", "name": "김민규", "photo": "images/hb/x_8633c5d1c94b7c3c4a39002236cf6437.jpg", "tags": "보디빌딩 · 근막이완 · 영양", "top": [{"text": "헬스보이짐 망포점 트레이너"}, {"text": "생활스포츠지도사 2급 (보디빌딩)"}, {"text": "IFBB PRO 트레이너 과정 이수"}, {"text": "영양학 교육 수료"}, {"text": "근막이완 트레이닝 수료"}], "more": [{"text": "기능해부학 교육 수료"}, {"text": "더블에스휘트니스 인계점 트레이너"}, {"text": "소도구 트레이닝 교육 수료"}, {"text": "패시브 스트레칭 교육 수료"}, {"text": "근막경선해부학 교육 수료"}, {"text": "Zero to Break 교육 수료"}], "hasMore": true, "moreCount": 6}];
-    return { exGroups: exGroups, spinPlayLabel: st.auto ? '멈춤' : '자동 회전', spinToggle: function () { self.setState({ auto: !st.auto }); }, spinDown: function (e) { self._sx = e && e.clientX != null ? e.clientX : null; if (self._sx !== null && st.auto) self.setState({ auto: false }); }, spinUp: function (e) { if (self._sx === null || !e) { self._sx = null; return; } var steps = Math.round((self._sx - e.clientX) / 36); self._sx = null; if (steps) self.setState({ turn: turn + steps + 800, auto: false }); }, spinCancel: function () { self._sx = null; }, spinSrc: TURN[turn], spinAlt: '바른 자세 근육 그림, ' + TURN_LAB[turn] + ' 방향', spinLabel: TURN_LAB[turn] + ' · ' + (turn * 45) + '°', spinDots: spinDots, spinPrev: function () { self.setState({ turn: turn + 7, auto: false }); }, spinNext: function () { self.setState({ turn: turn + 1, auto: false }); }, areaLabel: cur.label, sides: sides, views: views, imgs: imgs, hasImg: imgs.length > 0, noImg: imgs.length === 0, imgNote: imgNote, hasMore: !!moreSrc, moreSrc: moreSrc, tabs: tabs, showMove: tab === 'move', showBody: tab === 'body', showPilates: tab === 'pilates', areas: areas, areaQuestion: cur.label + '의 어느 부분이 불편하신가요?', areaNote: cur.note, subs: cur.subs, situations: situations, postures: postures, noPosture: postureResults.length === 0, postureResults: postureResults, goals: goals, levels: levels, noGoal: goalResults.length === 0, goalResults: goalResults, levelNote: levelNote, teachers: teachers };
+    return { painLevels: painLevels, painNote: painNote, painHigh: painHigh, sendText: sendText, sendLead: sendLead, sendKakao: sendKakao, sendShowMsg: sendShowMsg, sendMsg: sendMsg, sendShowBox: sendShowBox, exGroups: exGroups, spinPlayLabel: st.auto ? '멈춤' : '자동 회전', spinToggle: function () { self.setState({ auto: !st.auto }); }, spinDown: function (e) { self._sx = e && e.clientX != null ? e.clientX : null; if (self._sx !== null && st.auto) self.setState({ auto: false }); }, spinUp: function (e) { if (self._sx === null || !e) { self._sx = null; return; } var steps = Math.round((self._sx - e.clientX) / 36); self._sx = null; if (steps) self.setState({ turn: turn + steps + 800, auto: false }); }, spinCancel: function () { self._sx = null; }, spinSrc: TURN[turn], spinAlt: '바른 자세 근육 그림, ' + TURN_LAB[turn] + ' 방향', spinLabel: TURN_LAB[turn] + ' · ' + (turn * 45) + '°', spinDots: spinDots, spinPrev: function () { self.setState({ turn: turn + 7, auto: false }); }, spinNext: function () { self.setState({ turn: turn + 1, auto: false }); }, areaLabel: cur.label, sides: sides, views: views, imgs: imgs, hasImg: imgs.length > 0, noImg: imgs.length === 0, imgNote: imgNote, hasMore: !!moreSrc, moreSrc: moreSrc, tabs: tabs, showMove: tab === 'move', showBody: tab === 'body', showPilates: tab === 'pilates', areas: areas, areaQuestion: cur.label + '의 어느 부분이 불편하신가요?', areaNote: cur.note, subs: cur.subs, situations: situations, postures: postures, noPosture: postureResults.length === 0, postureResults: postureResults, goals: goals, levels: levels, noGoal: goalResults.length === 0, goalResults: goalResults, levelNote: levelNote, teachers: teachers };
   }
 }
 
