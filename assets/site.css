@@ -356,3 +356,16 @@ a.ptile:hover{text-decoration:none;transform:scale(1.015);box-shadow:0 18px 40px
   .coach-card dl,.info{grid-template-columns:1fr;gap:2px}
   .coach-card dd,.info dd{margin-bottom:10px}
 }
+
+/* ── 모바일 가독성 (12/1) ── */
+.nw{white-space:nowrap}
+br.mb{display:none}
+@media(max-width:734px){
+  br.mb{display:inline}
+  .d-sep{display:none}
+  .intro p,.sec-head p,.hero .sub,.hero-loc,.lead,.bottom p{text-wrap:balance}
+  .intro p,.sec-head p{font-size:17px;line-height:1.62}
+  .lead{font-size:16.5px;line-height:1.7}
+  main p,main li,main dd{line-height:1.65}
+  .hero-loc{line-height:1.7}
+}
