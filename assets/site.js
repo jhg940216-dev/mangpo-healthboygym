@@ -9,7 +9,7 @@ var CONFIG = {
   NAVER_REVIEW_URL: 'https://m.place.naver.com/place/1098086539/review/visitor', // 네이버 플레이스 방문자 후기
   NAVER_MAP_URL: 'https://map.naver.com/p/entry/place/1098086539',               // 네이버 지도
   NAVER_BOOKING_URL: 'https://m.booking.naver.com/booking/13/bizes/1091791',     // 네이버 예약
-  GOOGLE_REVIEW_URL: 'https://www.google.com/maps/search/?api=1&query=%ED%97%AC%EC%8A%A4%EB%B3%B4%EC%9D%B4%EC%A7%90%EC%95%A4%ED%95%84%EB%9D%BC%EA%B1%B8%20%EB%A7%9D%ED%8F%AC%EC%A0%90', // 구글 지도·리뷰 (정확한 구글 리뷰 주소가 있으면 교체)
+  GOOGLE_REVIEW_URL: 'https://share.google/i16Y3QsjYNn625hv3', // 구글 리뷰 (망포점)
   GA_ID: ''             // 구글 애널리틱스 측정 ID (예: 'G-XXXXXXX'). 없으면 비워두기
 };
 var CENTER = '헬스보이짐앤필라걸 망포점';
