@@ -25,6 +25,14 @@
 .ck-cta{flex:0 0 auto;text-decoration:none;background:#2E3A2F;color:#F5F0E8!important;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap}
 @media (max-width:700px){#check{padding:44px 16px 56px!important;gap:22px!important}#check>h2{font-size:28px!important}#check>div{padding:28px 18px!important;border-radius:22px!important;gap:22px!important}#check h3{font-size:24px!important}#check p,#check li{line-height:1.7}#check h2,#check h3,#check h4,#check>p{text-wrap:balance}}
 @media (max-width:700px){.ck-nav-in{padding:8px 16px 6px;gap:6px 10px}.ck-logo b{font-size:15px}.ck-logo span{font-size:11px}.ck-cta{font-size:13px;padding:8px 14px}.ck-links{margin:0 -16px;padding:0 8px}.ck-links a{font-size:13px;padding:6px 10px}}
+.ckg{display:grid!important;gap:8px!important;width:100%}
+.ckg button{width:100%;padding:10px 8px!important;border-radius:14px!important;line-height:1.35;word-break:keep-all;text-align:center}
+.ckg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ckg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ckg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:700px){.ckg.d5{grid-template-columns:repeat(5,minmax(0,1fr))}.ckg.d4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ckg.tabs button{min-height:52px!important;font-size:15px!important}
+@media(max-width:700px){.ckg.tabs button{font-size:14px!important}.ckg button{font-size:14px!important}}
 </style>
 <header class="ck-nav"><div class="ck-nav-in">
 <a class="ck-logo" href="./"><b>HEALTHBOY GYM · PT &amp; PILAGIRL</b><span>헬스보이짐앤필라걸 망포점</span></a>
@@ -38,14 +46,14 @@
   <section id="check" style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 80px; display: flex; flex-direction: column; gap: 32px; align-items: center; text-align: center">
     <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; color: #9A5B3A">MY MOVEMENT CHECK</p>
     <h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 500; font-size: 36px; line-height: 1.45; color: #2E3A2F">상담 전에, <span style="white-space: nowrap">내 몸 먼저 알아보기</span></h2>
-    <p style="margin: 0; color: #625B50; max-width: 600px">불편한 부위, 내 체형, 필라테스 목표를 골라보세요. 관련된 근육과 움직임을 정리해 오시면 첫 상담에서 더 정확하게 안내해 드릴 수 있어요.</p>
+    <p style="margin: 0; color: #625B50; max-width: 600px">불편한 부위, 내 체형, 필라테스 목표를 골라보세요.<br>관련된 근육과 움직임을 정리해 오시면<br>첫 상담에서 더 정확하게 안내해 드릴 수 있어요.</p>
     <div style="width: 100%; margin-top: 8px; background: #EBE3D6; border-radius: 28px; padding: 44px 32px; display: flex; flex-direction: column; gap: 28px; text-align: left">
       <div style="display: flex; flex-direction: column; gap: 8px">
         <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; color: #9A5B3A">SELF CHECK · 부위별 근육 가이드</p>
         <h3 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 500; font-size: 28px; color: #2E3A2F">여기서 바로 살펴보기</h3>
-        <p style="margin: 0; color: #625B50; font-size: 14px">불편한 부위, 내 체형, 필라테스 목표를 고르면 관련된 근육과 움직임을 보여드려요.</p>
+        <p style="margin: 0; color: #625B50; font-size: 15px">아래에서 하나를 골라 시작해 보세요.</p>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <div class="ckg c3 tabs">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
           <sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{t.pick}}" aria-pressed="true" style="min-height: 48px; padding: 12px 24px; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #9A5B3A; color: #FFFFFF; border: 1px solid #9A5B3A">{{t.label}}</button></sc-if>
           <sc-if value="{{t.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{t.pick}}" aria-pressed="false" style="min-height: 48px; padding: 12px 24px; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: transparent; color: #2E3A2F; border: 1px solid #2E3A2F">{{t.label}}</button></sc-if>
@@ -88,23 +96,23 @@
           </div>
         </details>
         <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">STEP 1 · 불편한 부위를 골라주세요</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <div class="ckg c3 d5">
         <sc-for list="{{areas}}" as="a" hint-placeholder-count="6">
           <sc-if value="{{a.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{a.pick}}" aria-pressed="true" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #2E3A2F; color: #F5F0E8; border: 1px solid #2E3A2F">{{a.label}}</button></sc-if>
           <sc-if value="{{a.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.pick}}" aria-pressed="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C">{{a.label}}</button></sc-if>
         </sc-for>
         </div>
         <div style="background: #F5F0E8; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-          <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+          <div style="display: flex; flex-direction: column; gap: 12px">
             <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">근육 그림 · {{areaLabel}}</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <div class="ckg c3">
           <sc-for list="{{sides}}" as="sd" hint-placeholder-count="3">
             <sc-if value="{{sd.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{sd.pick}}" aria-pressed="true" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; background: #9A5B3A; color: #FFFFFF; border: 1px solid #9A5B3A">{{sd.label}}</button></sc-if>
             <sc-if value="{{sd.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{sd.pick}}" aria-pressed="false" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; background: transparent; color: #2E3A2F; border: 1px solid #2E3A2F">{{sd.label}}</button></sc-if>
           </sc-for>
             </div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <div class="ckg c4">
           <sc-for list="{{views}}" as="vw" hint-placeholder-count="3">
             <sc-if value="{{vw.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{vw.pick}}" aria-pressed="true" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; background: #9A5B3A; color: #FFFFFF; border: 1px solid #9A5B3A">{{vw.label}}</button></sc-if>
             <sc-if value="{{vw.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{vw.pick}}" aria-pressed="false" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; background: transparent; color: #2E3A2F; border: 1px solid #2E3A2F">{{vw.label}}</button></sc-if>
@@ -130,7 +138,6 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px">
           <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">STEP 2 · {{areaQuestion}}</p>
-          <p style="margin: 0; color: #625B50; font-size: 14px">{{areaNote}}</p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
           <sc-for list="{{subs}}" as="s" hint-placeholder-count="4">
@@ -144,8 +151,8 @@
           </sc-for>
         </div>
         <div style="display: flex; flex-direction: column; gap: 10px">
-          <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">STEP 3 · 언제 불편하세요? (여러 개 골라도 돼요)</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">STEP 3 · 언제 불편하세요?</p>
+          <div class="ckg c2 d4">
             <sc-for list="{{situations}}" as="w" hint-placeholder-count="6">
               <sc-if value="{{w.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{w.pick}}" aria-pressed="true" style="min-height: 40px; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; background: #2E3A2F; color: #F5F0E8; border: 1px solid #2E3A2F">{{w.text}}</button></sc-if>
               <sc-if value="{{w.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{w.pick}}" aria-pressed="false" style="min-height: 40px; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C">{{w.text}}</button></sc-if>
@@ -160,7 +167,6 @@
               <sc-if value="{{pl.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{pl.pick}}" aria-pressed="false" aria-label="{{pl.aria}}" style="min-height: 64px; padding: 8px 4px; border-radius: 14px; font-family: inherit; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><b style="font-size: 20px; line-height: 1">{{pl.n}}</b><span style="font-size: 11px; line-height: 1.3; color: #625B50">{{pl.short}}</span></button></sc-if>
             </sc-for>
           </div>
-          <p style="margin: 0; color: #625B50; font-size: 14px">{{painNote}}</p>
           <sc-if value="{{painHigh}}" hint-placeholder-val="{{ false }}">
             <p style="margin: 0; font-size: 14px; color: #8A3B22; background: #F7E6DC; border-radius: 12px; padding: 10px 14px">통증이 4~5단계이거나 저림·붓기가 함께 있다면, 운동 전에 병원 진료를 먼저 받아 보시길 권해요. 진료 결과를 상담 때 알려주시면 그에 맞춰 안내해 드릴게요.</p>
           </sc-if>
@@ -203,15 +209,12 @@
           </div>
         </details>
         <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">내 체형과 비슷한 것을 모두 골라주세요</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <div class="ckg c3 d5">
         <sc-for list="{{postures}}" as="b" hint-placeholder-count="6">
-          <sc-if value="{{b.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{b.pick}}" aria-pressed="true" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #2E3A2F; color: #F5F0E8; border: 1px solid #2E3A2F">{{b.label}}</button></sc-if>
-          <sc-if value="{{b.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{b.pick}}" aria-pressed="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C">{{b.label}}</button></sc-if>
+          <sc-if value="{{b.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{b.pick}}" aria-pressed="true" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #2E3A2F; color: #F5F0E8; border: 1px solid #2E3A2F">{{b.short}}</button></sc-if>
+          <sc-if value="{{b.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{b.pick}}" aria-pressed="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C">{{b.short}}</button></sc-if>
         </sc-for>
         </div>
-        <sc-if value="{{noPosture}}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; color: #625B50; font-size: 14px">체형을 고르면 정렬 특징과 함께 확인하면 좋은 근육·움직임이 나와요.</p>
-        </sc-if>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
           <sc-for list="{{postureResults}}" as="r" hint-placeholder-count="2">
             <div style="background: #F5F0E8; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
@@ -240,22 +243,22 @@
 
       <sc-if value="{{showPilates}}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; flex-direction: column; gap: 22px">
-        <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">필라테스로 가장 바라는 것을 골라주세요 (여러 개 가능)</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">필라테스로 가장 바라는 것을 골라주세요</p>
+        <div class="ckg c2 d4">
         <sc-for list="{{goals}}" as="g" hint-placeholder-count="6">
-          <sc-if value="{{g.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{g.pick}}" aria-pressed="true" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #2E3A2F; color: #F5F0E8; border: 1px solid #2E3A2F">{{g.label}}</button></sc-if>
-          <sc-if value="{{g.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{g.pick}}" aria-pressed="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C">{{g.label}}</button></sc-if>
+          <sc-if value="{{g.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{g.pick}}" aria-pressed="true" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #2E3A2F; color: #F5F0E8; border: 1px solid #2E3A2F">{{g.short}}</button></sc-if>
+          <sc-if value="{{g.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{g.pick}}" aria-pressed="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C">{{g.short}}</button></sc-if>
         </sc-for>
         </div>
         <p style="margin: 0; font-size: 12px; letter-spacing: 0.15em; color: #9A5B3A; font-weight: 700">필라테스 경험</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <div class="ckg c3">
         <sc-for list="{{levels}}" as="v" hint-placeholder-count="6">
           <sc-if value="{{v.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{v.pick}}" aria-pressed="true" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #2E3A2F; color: #F5F0E8; border: 1px solid #2E3A2F">{{v.label}}</button></sc-if>
           <sc-if value="{{v.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{v.pick}}" aria-pressed="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; background: #F5F0E8; color: #26251F; border: 1px solid #B9AE9C">{{v.label}}</button></sc-if>
         </sc-for>
         </div>
         <sc-if value="{{noGoal}}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; color: #625B50; font-size: 14px">목표를 고르면 수업에서 집중하는 근육과 주로 하는 운동이 나와요.</p>
+          
         </sc-if>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
           <sc-for list="{{goalResults}}" as="q" hint-placeholder-count="2">
@@ -272,19 +275,22 @@
       </div>
       </sc-if>
 
-      <div id="send-kakao" style="background: #2E3A2F; color: #F5F0E8; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-        <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; color: #D9B99B">SEND TO KAKAO</p>
-        <h4 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 500; font-size: 22px; line-height: 1.5; color: #F5F0E8">고른 내용으로 카카오톡 상담하기</h4>
-        <p style="margin: 0; font-size: 14px; color: #D8D0C2">{{sendLead}}</p>
-        <details style="background: rgba(245,240,232,.08); border-radius: 14px; padding: 12px 16px"><summary style="cursor: pointer; font-size: 14px; color: #F5F0E8">보낼 내용 미리보기</summary><pre style="margin: 10px 0 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.7; color: #F5F0E8">{{sendText}}</pre></details>
-        <button type="button" onClick="{{sendKakao}}" style="align-self: flex-start; min-height: 52px; padding: 14px 26px; border-radius: 999px; border: 0; background: #FEE500; color: #191919; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">카카오톡으로 상담 보내기</button>
+      <div id="send-kakao" style="background: #F5F0E8; color: #26251F; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 16px; text-align: left">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; color: #9A5B3A">KAKAO CONSULT</p>
+        <h4 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 500; font-size: 24px; line-height: 1.45; color: #2E3A2F">고른 내용으로<br>카카오톡 상담하기</h4>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #625B50">{{sendLead}}</p>
+        <details style="background: #FFFFFF; border-radius: 16px; padding: 14px 18px"><summary style="cursor: pointer; font-size: 15px; color: #2E3A2F">보낼 내용 미리보기</summary><pre style="margin: 12px 0 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.7; color: #26251F">{{sendText}}</pre></details>
+        <button type="button" onClick="{{sendKakao}}" style="width: 100%; min-height: 54px; padding: 14px 24px; border-radius: 999px; border: 1px solid #2E3A2F; background: #2E3A2F; color: #F5F0E8; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer">카카오톡으로 상담 보내기</button>
         <sc-if value="{{sendShowMsg}}" hint-placeholder-val="{{ false }}">
-          <p role="status" style="margin: 0; font-size: 14px; color: #FEE500">{{sendMsg}}</p>
+          <p role="status" style="margin: 0; font-size: 14px; line-height: 1.6; color: #9A5B3A">{{sendMsg}}</p>
         </sc-if>
         <sc-if value="{{sendShowBox}}" hint-placeholder-val="{{ false }}">
-          <textarea readonly rows="7" aria-label="상담 내용" style="width: 100%; border-radius: 12px; border: 0; padding: 12px; font-family: inherit; font-size: 14px; line-height: 1.6; color: #26251F; background: #F5F0E8">{{sendText}}</textarea>
+          <textarea readonly rows="7" aria-label="상담 내용" style="width: 100%; border-radius: 14px; border: 1px solid #D6CBB8; padding: 12px; font-family: inherit; font-size: 14px; line-height: 1.6; color: #26251F; background: #F5F0E8">{{sendText}}</textarea>
         </sc-if>
-        <p style="margin: 0; font-size: 12px; color: #B9AE9C">상담 채팅방이 열리면 붙여넣기 후 전송해 주세요. 전송해야 상담이 접수돼요. 보낸 내용은 운동 상담에만 사용해요 (<a href="privacy.html" style="color: #D9B99B">개인정보처리방침</a>).</p>
+        <ul style="margin: 0; padding: 14px 0 0; border-top: 1px solid #D6CBB8; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.6; color: #625B50">
+          <li>· 채팅방이 열리면 붙여넣기 후 전송해 주세요.</li>
+          <li>· 보낸 내용은 운동 상담에만 사용해요. <a href="privacy.html" style="color: #9A5B3A">개인정보처리방침</a></li>
+        </ul>
       </div>
 
       <p style="margin: 0; font-size: 13px; color: #625B50; border-top: 1px solid #D6CBB8; padding-top: 18px">이 내용은 운동 상담을 돕기 위한 교육용 정보예요. 자세나 부위만으로 근육의 약화·단축이나 통증 원인을 진단할 수 없어요. 갑작스러운 심한 통증, 저림·감각 저하, 다친 뒤 붓기가 있다면 의료기관 진료를 먼저 받아주세요.</p>
@@ -320,61 +326,61 @@ class Component extends DCLogic {
 
     var areaData = [
       { id: 'neck', label: '목', note: '목은 머리 무게를 받치는 곳이라 자세 습관의 영향을 많이 받아요.', subs: [
-        { name: '뒷목 · 뒤통수 아래', muscles: '상부승모근 (Upper trapezius) · 견갑거근 (Levator scapulae) · 후두하근 (Suboccipitals) · 두판상근 (Splenius capitis)', moves: '고개 숙이기·들기, 모니터·휴대폰 오래 보기' },
-        { name: '옆목', muscles: '사각근 (Scalenes) · 흉쇄유돌근 (Sternocleidomastoid, SCM)', moves: '고개 돌리기·옆으로 기울이기, 숨 깊게 들이쉬기' },
-        { name: '앞목', muscles: '심부목굴곡근 (Deep neck flexors: 경장근 Longus colli · 두장근 Longus capitis) · 흉쇄유돌근', moves: '턱 당기기, 누운 상태에서 고개 들기' }
+        { name: '뒷목 · 뒤통수 아래', muscles: '상부승모근 · 견갑거근 · 후두하근 · 두판상근', moves: '고개 숙이기·들기, 모니터·휴대폰 오래 보기' },
+        { name: '옆목', muscles: '사각근 · 흉쇄유돌근', moves: '고개 돌리기·옆으로 기울이기, 숨 깊게 들이쉬기' },
+        { name: '앞목', muscles: '심부목굴곡근 (경장근 · 두장근) · 흉쇄유돌근', moves: '턱 당기기, 누운 상태에서 고개 들기' }
       ]},
       { id: 'shoulder', label: '어깨', note: '어깨는 움직임이 가장 큰 관절이라, 어깨뼈(날개뼈)의 움직임과 함께 봐야 해요.', subs: [
-        { name: '어깨 앞쪽', muscles: '전삼각근 (Anterior deltoid) · 상완이두근 장두 (Biceps long head) · 대흉근 (Pectoralis major) · 소흉근 (Pectoralis minor)', moves: '팔 앞으로 들기, 밀기 동작, 벤치프레스' },
-        { name: '어깨 위 · 바깥쪽', muscles: '극상근 (Supraspinatus) · 중삼각근 (Middle deltoid) · 회전근개 (Rotator cuff)', moves: '팔을 옆으로 들어 올리기, 머리 위 선반에 물건 올리기' },
-        { name: '어깨 뒤쪽', muscles: '극하근 (Infraspinatus) · 소원근 (Teres minor) · 후삼각근 (Posterior deltoid)', moves: '팔 바깥으로 돌리기, 뒷짐 지기, 옷 입기' },
-        { name: '날개뼈 주변', muscles: '능형근 (Rhomboids) · 중·하부승모근 (Middle·Lower trapezius) · 전거근 (Serratus anterior)', moves: '팔 머리 위로 뻗기, 당기기 동작, 오래 앉아 있기' }
+        { name: '어깨 앞쪽', muscles: '전삼각근 · 상완이두근 장두 · 대흉근 · 소흉근', moves: '팔 앞으로 들기, 밀기 동작, 벤치프레스' },
+        { name: '어깨 위 · 바깥쪽', muscles: '극상근 · 중삼각근 · 회전근개', moves: '팔을 옆으로 들어 올리기, 머리 위 선반에 물건 올리기' },
+        { name: '어깨 뒤쪽', muscles: '극하근 · 소원근 · 후삼각근', moves: '팔 바깥으로 돌리기, 뒷짐 지기, 옷 입기' },
+        { name: '날개뼈 주변', muscles: '능형근 · 중·하부승모근 · 전거근', moves: '팔 머리 위로 뻗기, 당기기 동작, 오래 앉아 있기' }
       ]},
       { id: 'elbow', label: '팔꿈치', note: '팔꿈치 통증은 손목과 손가락을 많이 쓰는 습관과 관련이 깊어요.', subs: [
-        { name: '바깥쪽', muscles: '단요측수근신근 (ECRB) · 장요측수근신근 (ECRL) · 손목 신전근 (Wrist extensors)', moves: '손목 젖히기, 컵·가방 들기, 마우스 사용' },
-        { name: '안쪽', muscles: '원회내근 (Pronator teres) · 요측수근굴근 (FCR) · 손목 굴곡근 (Wrist flexors)', moves: '물건 꽉 쥐기, 손목 굽히기, 골프 스윙' },
-        { name: '뒤쪽', muscles: '상완삼두근 (Triceps brachii) · 주근 (Anconeus)', moves: '팔 끝까지 펴기, 푸시업, 딥스' }
+        { name: '바깥쪽', muscles: '단요측수근신근 · 장요측수근신근 · 손목 신전근', moves: '손목 젖히기, 컵·가방 들기, 마우스 사용' },
+        { name: '안쪽', muscles: '원회내근 · 요측수근굴근 · 손목 굴곡근', moves: '물건 꽉 쥐기, 손목 굽히기, 골프 스윙' },
+        { name: '뒤쪽', muscles: '상완삼두근 · 주근', moves: '팔 끝까지 펴기, 푸시업, 딥스' }
       ]},
       { id: 'wrist', label: '손목', note: '손목은 작은 근육과 힘줄이 많이 지나가는 곳이에요.', subs: [
-        { name: '엄지손가락 쪽', muscles: '장무지외전근 (APL) · 단무지신근 (EPB)', moves: '엄지 쓰기, 아이 안기, 휴대폰 타이핑' },
-        { name: '새끼손가락 쪽', muscles: '척측수근신근 (ECU) · 척측수근굴근 (FCU) · 삼각섬유연골 (TFCC)', moves: '손목 비틀기, 문 손잡이 돌리기' },
-        { name: '손등 쪽', muscles: '손목 신전근 (Wrist extensors)', moves: '바닥 짚기, 푸시업, 플랭크' },
-        { name: '손바닥 쪽', muscles: '손목 굴곡근 (Wrist flexors) · 수근관 주변 힘줄', moves: '물건 쥐기, 오래 타이핑하기' }
+        { name: '엄지손가락 쪽', muscles: '장무지외전근 · 단무지신근', moves: '엄지 쓰기, 아이 안기, 휴대폰 타이핑' },
+        { name: '새끼손가락 쪽', muscles: '척측수근신근 · 척측수근굴근 · 삼각섬유연골', moves: '손목 비틀기, 문 손잡이 돌리기' },
+        { name: '손등 쪽', muscles: '손목 신전근', moves: '바닥 짚기, 푸시업, 플랭크' },
+        { name: '손바닥 쪽', muscles: '손목 굴곡근 · 수근관 주변 힘줄', moves: '물건 쥐기, 오래 타이핑하기' }
       ]},
       { id: 'chest', label: '가슴 · 옆구리', note: '가슴과 옆구리 근육은 어깨뼈와 갈비뼈에 붙어 있어 어깨 움직임과 호흡에 함께 관여해요.', subs: [
-        { name: '가슴 앞', muscles: '대흉근 (Pectoralis major) · 소흉근 (Pectoralis minor)', moves: '밀기 동작, 팔 앞으로 모으기, 어깨가 앞으로 말리는 자세' },
-        { name: '옆구리 · 갈비뼈', muscles: '전거근 (Serratus anterior) · 늑간근 (Intercostals)', moves: '팔 머리 위로 뻗기, 숨 깊게 쉬기, 플랭크' }
+        { name: '가슴 앞', muscles: '대흉근 · 소흉근', moves: '밀기 동작, 팔 앞으로 모으기, 어깨가 앞으로 말리는 자세' },
+        { name: '옆구리 · 갈비뼈', muscles: '전거근 · 늑간근', moves: '팔 머리 위로 뻗기, 숨 깊게 쉬기, 플랭크' }
       ]},
       { id: 'upper', label: '등', note: '등(흉추)이 굳으면 목·어깨와 허리가 대신 많이 움직이게 돼요.', subs: [
-        { name: '날개뼈 사이', muscles: '능형근 (Rhomboids) · 중·하부승모근 (Middle·Lower trapezius)', moves: '오래 앉아 있기, 당기기 동작, 어깨 펴기' },
-        { name: '척추 주변 (흉추)', muscles: '흉추 척추기립근 (Thoracic erector spinae) · 다열근 (Multifidus)', moves: '등 펴기, 몸통 돌리기, 숨 깊게 쉬기' },
-        { name: '등 옆 · 아래', muscles: '광배근 (Latissimus dorsi)', moves: '턱걸이·랫풀다운, 팔 머리 위로 뻗기' }
+        { name: '날개뼈 사이', muscles: '능형근 · 중·하부승모근', moves: '오래 앉아 있기, 당기기 동작, 어깨 펴기' },
+        { name: '척추 주변 (흉추)', muscles: '흉추 척추기립근 · 다열근', moves: '등 펴기, 몸통 돌리기, 숨 깊게 쉬기' },
+        { name: '등 옆 · 아래', muscles: '광배근', moves: '턱걸이·랫풀다운, 팔 머리 위로 뻗기' }
       ]},
       { id: 'low', label: '허리', note: '허리는 골반·고관절, 등(흉추)과 함께 움직이기 때문에 위아래를 같이 봐요.', subs: [
-        { name: '허리 가운데', muscles: '척추기립근 (Erector spinae) · 다열근 (Multifidus) · 흉요근막 (Thoracolumbar fascia)', moves: '허리 숙이기·펴기, 물건 들어 올리기' },
-        { name: '허리 옆', muscles: '요방형근 (Quadratus lumborum) · 내·외복사근 (Internal·External obliques)', moves: '옆으로 숙이기, 몸통 돌리기, 한쪽으로 가방 메기' },
-        { name: '허리 앞 · 깊은 코어', muscles: '복횡근 (Transversus abdominis) · 복직근 (Rectus abdominis) · 장요근 (Iliopsoas)', moves: '오래 서 있기, 누웠다 일어나기, 버티는 동작' },
-        { name: '척추 · 디스크', muscles: '요추 (Lumbar vertebrae) · 추간판 (Intervertebral disc)', moves: '오래 앉아 있기, 앞으로 숙여 들기' }
+        { name: '허리 가운데', muscles: '척추기립근 · 다열근 · 흉요근막', moves: '허리 숙이기·펴기, 물건 들어 올리기' },
+        { name: '허리 옆', muscles: '요방형근 · 내·외복사근', moves: '옆으로 숙이기, 몸통 돌리기, 한쪽으로 가방 메기' },
+        { name: '허리 앞 · 깊은 코어', muscles: '복횡근 · 복직근 · 장요근', moves: '오래 서 있기, 누웠다 일어나기, 버티는 동작' },
+        { name: '척추 · 디스크', muscles: '요추 · 추간판', moves: '오래 앉아 있기, 앞으로 숙여 들기' }
       ]},
       { id: 'hip', label: '골반 · 고관절', note: '고관절이 잘 움직이지 않으면 허리와 무릎이 그 몫을 대신하게 돼요.', subs: [
-        { name: '앞쪽 (사타구니 위)', muscles: '장요근 (Iliopsoas) · 대퇴직근 (Rectus femoris) · 대퇴근막장근 (TFL)', moves: '다리 들어 올리기, 오래 앉았다 일어나기, 스쿼트 바닥 지점' },
-        { name: '옆쪽', muscles: '중둔근 (Gluteus medius) · 소둔근 (Gluteus minimus)', moves: '한 발로 서기, 계단 오르기, 옆으로 누워 자기' },
-        { name: '엉덩이 깊은 곳', muscles: '이상근 (Piriformis) · 심부외회전근 (Deep hip rotators)', moves: '양반다리, 오래 앉아 있기, 다리 꼬기' },
-        { name: '안쪽', muscles: '내전근 (Adductors: 장내전근 · 단내전근 · 대내전근) · 박근 (Gracilis)', moves: '다리 벌리기, 방향 바꾸기, 런지' },
-        { name: '엉덩이 뒤쪽', muscles: '대둔근 (Gluteus maximus) · 햄스트링 시작 부위', moves: '의자에서 일어서기, 계단 오르기, 힙힌지' }
+        { name: '앞쪽 (사타구니 위)', muscles: '장요근 · 대퇴직근 · 대퇴근막장근', moves: '다리 들어 올리기, 오래 앉았다 일어나기, 스쿼트 바닥 지점' },
+        { name: '옆쪽', muscles: '중둔근 · 소둔근', moves: '한 발로 서기, 계단 오르기, 옆으로 누워 자기' },
+        { name: '엉덩이 깊은 곳', muscles: '이상근 · 심부외회전근', moves: '양반다리, 오래 앉아 있기, 다리 꼬기' },
+        { name: '안쪽', muscles: '내전근 (장내전근 · 단내전근 · 대내전근) · 박근', moves: '다리 벌리기, 방향 바꾸기, 런지' },
+        { name: '엉덩이 뒤쪽', muscles: '대둔근 · 햄스트링 시작 부위', moves: '의자에서 일어서기, 계단 오르기, 힙힌지' }
       ]},
       { id: 'knee', label: '무릎', note: '무릎은 위(고관절)와 아래(발목)의 정렬에 따라 부담이 달라져요.', subs: [
-        { name: '앞쪽 (무릎뼈 주변)', muscles: '대퇴사두근 (Quadriceps) · 슬개건 (Patellar tendon) · 슬개골 (Patella)', moves: '계단 내려가기, 스쿼트, 오래 앉았다 일어나기' },
-        { name: '안쪽', muscles: '내측광근 (VMO) · 거위발건 (Pes anserinus: 봉공근 · 박근 · 반건양근) · 내측측부인대 (MCL)', moves: '방향 바꾸기, 무릎이 안으로 모이는 스쿼트' },
-        { name: '바깥쪽', muscles: '장경인대 (IT band) · 대퇴이두근 (Biceps femoris) · 외측측부인대 (LCL)', moves: '러닝, 내리막 걷기, 자전거' },
-        { name: '뒤쪽', muscles: '햄스트링 (Hamstrings) · 비복근 (Gastrocnemius) · 슬와근 (Popliteus)', moves: '무릎 끝까지 펴기·굽히기, 쪼그려 앉기' }
+        { name: '앞쪽 (무릎뼈 주변)', muscles: '대퇴사두근 · 슬개건 · 슬개골', moves: '계단 내려가기, 스쿼트, 오래 앉았다 일어나기' },
+        { name: '안쪽', muscles: '내측광근 · 거위발건 (봉공근 · 박근 · 반건양근) · 내측측부인대', moves: '방향 바꾸기, 무릎이 안으로 모이는 스쿼트' },
+        { name: '바깥쪽', muscles: '장경인대 · 대퇴이두근 · 외측측부인대', moves: '러닝, 내리막 걷기, 자전거' },
+        { name: '뒤쪽', muscles: '햄스트링 · 비복근 · 슬와근', moves: '무릎 끝까지 펴기·굽히기, 쪼그려 앉기' }
       ]},
       { id: 'ankle', label: '발목 · 발', note: '발은 몸 전체를 받치는 바닥이라, 발 정렬이 무릎·골반까지 영향을 줘요.', subs: [
-        { name: '종아리 · 아킬레스건', muscles: '비복근 (Gastrocnemius) · 가자미근 (Soleus) · 아킬레스건 (Achilles tendon)', moves: '까치발 들기, 오래 걷기, 점프' },
-        { name: '발목 바깥쪽', muscles: '장·단비골근 (Peroneus longus·brevis) · 전거비인대 (ATFL)', moves: '울퉁불퉁한 길 걷기, 발목 삔 뒤 불안정감' },
-        { name: '발목 안쪽', muscles: '후경골근 (Tibialis posterior) · 장지굴근 (FDL)', moves: '오래 서 있기, 아치가 무너지는 느낌' },
-        { name: '발바닥', muscles: '족저근막 (Plantar fascia) · 발 내재근 (Intrinsic foot muscles)', moves: '아침 첫 걸음, 맨발로 걷기' },
-        { name: '정강이 앞쪽', muscles: '전경골근 (Tibialis anterior)', moves: '발끝 들어 올리기, 빠르게 걷기' }
+        { name: '종아리 · 아킬레스건', muscles: '비복근 · 가자미근 · 아킬레스건', moves: '까치발 들기, 오래 걷기, 점프' },
+        { name: '발목 바깥쪽', muscles: '장·단비골근 · 전거비인대', moves: '울퉁불퉁한 길 걷기, 발목 삔 뒤 불안정감' },
+        { name: '발목 안쪽', muscles: '후경골근 · 장지굴근', moves: '오래 서 있기, 아치가 무너지는 느낌' },
+        { name: '발바닥', muscles: '족저근막 · 발 내재근', moves: '아침 첫 걸음, 맨발로 걷기' },
+        { name: '정강이 앞쪽', muscles: '전경골근', moves: '발끝 들어 올리기, 빠르게 걷기' }
       ]}
     ];
     var areas = areaData.map(function (a) {
@@ -432,11 +438,12 @@ class Component extends DCLogic {
       { id: 'oleg', label: 'O다리', sign: '서 있을 때 무릎 사이가 벌어져 보여요.', tight: '대퇴근막장근 · 장경인대 · 대퇴이두근', weak: '내전근 · 내측광근 · 후경골근', test: '발뒤꿈치를 붙이고 섰을 때 무릎 사이 간격과 발 아치 모양을 확인해 보세요.' },
       { id: 'flat', label: '평발 · 발 아치 무너짐', sign: '서 있을 때 발 안쪽 아치가 바닥에 닿아요.', tight: '비복근 · 가자미근 · 비골근', weak: '후경골근 · 발 내재근', test: '발가락은 바닥에 둔 채 아치만 살짝 들어 올릴 수 있는지(숏풋) 해보세요.' }
     ];
+    var SHORT = {'골반 전방경사 (오리엉덩이)': '골반 전방경사', '골반 후방경사 (일자허리)': '골반 후방경사', '골반 · 어깨 비대칭': '골반·어깨 비대칭', 'X다리 · 무릎이 안으로 모임': 'X다리', '평발 · 발 아치 무너짐': '평발', '자세 교정 (거북목 · 라운드숄더)': '자세 교정'};
     var postures = postureData.map(function (b) {
       var on = st.postures.indexOf(b.id) !== -1;
-      return { label: b.label, on: on, off: !on, pick: function () { self.setState({ postures: toggle(st.postures, b.id) }); } };
+      return { short: SHORT[b.label] || b.label,  label: b.label, on: on, off: !on, pick: function () { self.setState({ postures: toggle(st.postures, b.id) }); } };
     });
-    var EXIMG = {"xleg": [{"name": "클램쉘", "src": "images/hb/ex_xleg_clam.jpg"}, {"name": "미니밴드 사이드 스텝", "src": "images/hb/ex_xleg_band.jpg"}], "oleg": [{"name": "볼 끼고 내전근 조이기", "src": "images/hb/ex_oleg_ball.jpg"}, {"name": "볼 끼고 브릿지", "src": "images/hb/ex_oleg_bridge.jpg"}], "flat": [{"name": "숏풋", "src": "images/hb/ex_flat_shortfoot.jpg"}, {"name": "아치 유지 카프레이즈", "src": "images/hb/ex_flat_calf.jpg"}], "fhp": [{"name": "턱 당기기 (Chin Tuck)", "src": "images/hb/x_44824ce118a8df394e7c723153821a81.jpg"}, {"name": "Y-T-W 운동", "src": "images/hb/x_0279a3a52d5cd6a59c69741721d41f47.jpg"}], "round": [{"name": "밴드 풀어파트", "src": "images/hb/x_9b7b7553cf6d703707b7a33ecdf24a78.jpg"}], "kypho": [{"name": "밴드 풀어파트", "src": "images/hb/x_9b7b7553cf6d703707b7a33ecdf24a78.jpg"}], "apt": [{"name": "힙 브릿지", "src": "images/hb/x_150314e52d4af3d905b253886c002692.jpg"}, {"name": "데드버그", "src": "images/hb/x_77f8cdaf5fca7c18b1e5a52722abbced.jpg"}], "asym": [{"name": "버드독", "src": "images/hb/x_705b8988a1c1c9150c5681afb987e52d.jpg"}, {"name": "척추 신장 호흡", "src": "images/hb/x_e1342b3e27dbca8bc4e5928df078810d.jpg"}]};
+    var EXIMG = {"xleg": [{"name": "클램쉘", "src": "images/hb/ex_xleg_clam.jpg"}, {"name": "미니밴드 사이드 스텝", "src": "images/hb/ex_xleg_band.jpg"}], "oleg": [{"name": "볼 끼고 내전근 조이기", "src": "images/hb/ex_oleg_ball.jpg"}, {"name": "볼 끼고 브릿지", "src": "images/hb/ex_oleg_bridge.jpg"}], "flat": [{"name": "숏풋", "src": "images/hb/ex_flat_shortfoot.jpg"}, {"name": "아치 유지 카프레이즈", "src": "images/hb/ex_flat_calf.jpg"}], "fhp": [{"name": "턱 당기기", "src": "images/hb/x_44824ce118a8df394e7c723153821a81.jpg"}, {"name": "Y-T-W 운동", "src": "images/hb/x_0279a3a52d5cd6a59c69741721d41f47.jpg"}], "round": [{"name": "밴드 풀어파트", "src": "images/hb/x_9b7b7553cf6d703707b7a33ecdf24a78.jpg"}], "kypho": [{"name": "밴드 풀어파트", "src": "images/hb/x_9b7b7553cf6d703707b7a33ecdf24a78.jpg"}], "apt": [{"name": "힙 브릿지", "src": "images/hb/x_150314e52d4af3d905b253886c002692.jpg"}, {"name": "데드버그", "src": "images/hb/x_77f8cdaf5fca7c18b1e5a52722abbced.jpg"}], "asym": [{"name": "버드독", "src": "images/hb/x_705b8988a1c1c9150c5681afb987e52d.jpg"}, {"name": "척추 신장 호흡", "src": "images/hb/x_e1342b3e27dbca8bc4e5928df078810d.jpg"}]};
     var PIMG = {"fhp": "images/hb/posture_fhp.jpg", "round": "images/hb/posture_round.jpg", "kypho": "images/hb/posture_kypho.jpg", "apt": "images/hb/posture_apt.jpg", "ppt": "images/hb/posture_ppt.jpg", "asym": "images/hb/posture_asym.jpg", "xleg": "images/hb/posture_xleg.jpg", "oleg": "images/hb/posture_oleg.jpg", "flat": "images/hb/posture_flat.jpg"};
     var NORMAL_EX = [{ name: "힙 브릿지", src: "images/hb/x_ffa7a6b4feb0c60413a4cfb4619cb7ee.jpg" }, { name: "플랭크", src: "images/hb/x_eed5555f0e83aa84fdd34067f2592e70.jpg" }];
     var exGroups = [{ name: '바른 자세 유지', ex: NORMAL_EX }].concat(postureData.filter(function (b) { return (EXIMG[b.id] || []).length; }).map(function (b) { return { name: b.label, ex: EXIMG[b.id] }; }));
@@ -455,7 +462,7 @@ class Component extends DCLogic {
     ];
     var goals = goalData.map(function (g) {
       var on = st.goals.indexOf(g.id) !== -1;
-      return { label: g.label, on: on, off: !on, pick: function () { self.setState({ goals: toggle(st.goals, g.id) }); } };
+      return { short: SHORT[g.label] || g.label,  label: g.label, on: on, off: !on, pick: function () { self.setState({ goals: toggle(st.goals, g.id) }); } };
     });
     var goalResults = goalData.filter(function (g) { return st.goals.indexOf(g.id) !== -1; }).map(function (g) {
       return { name: g.label, muscles: g.muscles, work: g.work };
@@ -507,7 +514,7 @@ class Component extends DCLogic {
     if (!any) L.push('홈페이지 보고 상담 받고 싶어요.');
     L.push('', '상담 가능한 시간과 방법 안내 부탁드려요.');
     var sendText = L.join('\n');
-    var sendLead = any ? '지금까지 고른 내용이 상담 메시지로 정리됐어요. 버튼을 누르면 내용이 복사되고 망포점 카카오톡 채널이 열려요.' : '위에서 부위·통증·체형·필라테스 목표를 고르면 그 내용이 상담 메시지로 정리돼요. 고르지 않아도 바로 상담을 보낼 수 있어요.';
+    var sendLead = any ? '고른 내용이 상담 메시지로 정리됐어요. 버튼을 누르면 복사되고 망포점 카카오톡 채널이 열려요.' : '위에서 고른 내용이 상담 메시지로 정리돼요. 고르지 않아도 바로 상담할 수 있어요.';
     var KAKAO = 'https://pf.kakao.com/_LEXxaG/chat';
     function sendKakao() {
       var t = sendText, done = false;
@@ -527,14 +534,14 @@ class Component extends DCLogic {
       try { var w = window.open(KAKAO, '_blank'); if (w) w.opener = null; } catch (e) {}
     }
     var sendShowMsg = st.sent === 'copied' || st.sent === 'fail';
-    var sendMsg = st.sent === 'copied' ? '✓ 상담 내용이 복사됐어요. 카카오톡 채팅방에 붙여넣고 전송해 주세요. 창이 안 열렸다면 아래 내용을 복사해 보내주세요.' : '자동 복사가 안 됐어요. 아래 내용을 길게 눌러 복사한 뒤 카카오톡 채팅방에 보내주세요.';
+    var sendMsg = st.sent === 'copied' ? '✓ 복사됐어요. 카카오톡 채팅방에 붙여넣고 전송해 주세요.' : '자동 복사가 안 됐어요. 아래 내용을 길게 눌러 복사해 주세요.';
     var sendShowBox = sendShowMsg;
 
     var TURN = ['images/hb/x_061b0869a5e6aeb146e3a814a77fc78d.jpg', 'images/hb/x_b8d6c853e62d2b3d0ba547f523768726.jpg', 'images/hb/x_ddfb48a8ea69b8fb3d7c9403b301983e.jpg', 'images/hb/x_8fbc35d7ee2235e0d7a3a6b81d0a27df.jpg', 'images/hb/x_c40b0629bfbd9667c56c83d9cc1d24c4.jpg', 'images/hb/x_12bd7f831cc29671b05581f51a7fd0c3.jpg', 'images/hb/x_12768066f45631b1e7c9117a5e860de3.jpg', 'images/hb/x_f6ef0a53b5ed2941a9fd19237187baa8.jpg'];
     var TURN_LAB = ['정면', '사선 앞', '옆', '사선 뒤', '뒤', '사선 뒤', '옆', '사선 앞'];
     var turn = ((st.turn || 0) % 8 + 8) % 8;
     var spinDots = TURN.map(function (_, n) { return { on: n === turn, off: n !== turn, label: TURN_LAB[n] + ' ' + (n * 45) + '°', pick: function () { self.setState({ turn: n, auto: false }); } }; });
-    var teachers = [{"role": "지점장", "name": "정호균", "photo": "images/hb/x_e41885affd7874f4675a007278bd3bf8.jpg", "tags": "보디빌딩 · 필라테스 · 체형교정", "top": [{"text": "헬스보이짐 망포점 지점장"}, {"text": "대한필라테스협회 필라테스 자격증 취득"}, {"text": "MUSA 수원·안양 보디빌딩 체급 1위"}, {"text": "기능해부학"}, {"text": "SMFR 자가근막이완"}], "more": [{"text": "어깨 공작소 2기 교육 수료"}, {"text": "바디트리 운동 조절 바디빌딩 교육 이수"}, {"text": "SLT 체형교정·컨디셔닝케어"}, {"text": "나바코리아 NF 보디빌딩 2위"}, {"text": "나바코리아 AOC 보디빌딩 TOP6"}, {"text": "NPC 리저널서울 보디빌딩 체급 3위"}, {"text": "PCA 용인 보디빌딩 체급 1위"}, {"text": "MUSA 수원 클래식 피지크 체급 1위"}], "hasMore": true, "moreCount": 8}, {"role": "PT 팀장", "name": "박세윤", "photo": "images/hb/x_8368711d522adc863b78a651c62425e0.jpg", "tags": "필라테스 · 체형평가 · 산전/산후 필라테스", "top": [{"text": "헬스보이짐 망포점 PT팀장"}, {"text": "헬스보이짐 수내점·수지점 PT팀장"}, {"text": "스포츠 건강관리 전공"}, {"text": "휴먼케어 필라테스 지도자 취득"}, {"text": "생활스포츠지도사 2급 (보디빌딩)"}], "more": [{"text": "기능해부학 자격증"}, {"text": "체형평가 과정 수료"}, {"text": "MER 과정 수료"}, {"text": "MIT 과정 수료"}, {"text": "기능성 트레이닝 과정 수료"}, {"text": "골프 필라테스 과정 수료"}, {"text": "산전/산후 필라테스 자격증"}, {"text": "스포츠 마사지/테이핑 자격증"}], "hasMore": true, "moreCount": 8}, {"role": "TRAINER", "name": "양재영", "photo": "images/hb/x_fe74101049dbf037e583e5e1b1da9a80.jpg", "tags": "파워리프팅 · 기능해부학 · 수영", "top": [{"text": "FISAF Certified Personal Trainer 1급 (FISAF KOREA)"}, {"text": "IPF Powerlifting Personal Trainer (FISAF KOREA)"}, {"text": "FISAF Functional Anatomy (FISAF KOREA)"}, {"text": "수원 NPCA 퍼스트 타이머 4위 · 노비스 4위"}, {"text": "라이프가드 (대한협회)"}], "more": [{"text": "헬스보이짐 신봉점 트레이너"}, {"text": "제이앤피코퍼레이션 수영강사"}, {"text": "와이풀와이에스씨 수영강사"}, {"text": "아쿠아스타 수영강사"}], "hasMore": true, "moreCount": 4}, {"role": "TRAINER", "name": "김연지", "photo": "images/hb/x_6ba06090267ca9ebb16ee61af5afc2ed.jpg", "tags": "필라테스 · 근막이완 · 컨디셔닝", "top": [{"text": "헬스보이짐 망포점 트레이너"}, {"text": "헬스보이짐 평택역점 트레이너"}, {"text": "체육학 전공"}, {"text": "휴먼케어 필라테스 지도자 과정 수료"}, {"text": "기능해부학 교육 수료"}], "more": [{"text": "패시브 스트레칭"}, {"text": "대한적십자 응급처치(CPR/AED) 수료"}, {"text": "CFA 컨디셔닝케어 교육 수료"}, {"text": "베이스텀 근막이완 교육 수료"}, {"text": "SLT 근육 이완 테크닉(Muscle Release Techniques) 교육 수료"}], "hasMore": true, "moreCount": 5}, {"role": "TRAINER", "name": "김민규", "photo": "images/hb/x_8633c5d1c94b7c3c4a39002236cf6437.jpg", "tags": "보디빌딩 · 근막이완 · 영양", "top": [{"text": "헬스보이짐 망포점 트레이너"}, {"text": "생활스포츠지도사 2급 (보디빌딩)"}, {"text": "IFBB PRO 트레이너 과정 이수"}, {"text": "영양학 교육 수료"}, {"text": "근막이완 트레이닝 수료"}], "more": [{"text": "기능해부학 교육 수료"}, {"text": "더블에스휘트니스 인계점 트레이너"}, {"text": "소도구 트레이닝 교육 수료"}, {"text": "패시브 스트레칭 교육 수료"}, {"text": "근막경선해부학 교육 수료"}, {"text": "Zero to Break 교육 수료"}], "hasMore": true, "moreCount": 6}];
+    var teachers = [{"role": "지점장", "name": "정호균", "photo": "images/hb/x_e41885affd7874f4675a007278bd3bf8.jpg", "tags": "보디빌딩 · 필라테스 · 체형교정", "top": [{"text": "헬스보이짐 망포점 지점장"}, {"text": "대한필라테스협회 필라테스 자격증 취득"}, {"text": "MUSA 수원·안양 보디빌딩 체급 1위"}, {"text": "기능해부학"}, {"text": "SMFR 자가근막이완"}], "more": [{"text": "어깨 공작소 2기 교육 수료"}, {"text": "바디트리 운동 조절 바디빌딩 교육 이수"}, {"text": "SLT 체형교정·컨디셔닝케어"}, {"text": "나바코리아 NF 보디빌딩 2위"}, {"text": "나바코리아 AOC 보디빌딩 TOP6"}, {"text": "NPC 리저널서울 보디빌딩 체급 3위"}, {"text": "PCA 용인 보디빌딩 체급 1위"}, {"text": "MUSA 수원 클래식 피지크 체급 1위"}], "hasMore": true, "moreCount": 8}, {"role": "PT 팀장", "name": "박세윤", "photo": "images/hb/x_8368711d522adc863b78a651c62425e0.jpg", "tags": "필라테스 · 체형평가 · 산전/산후 필라테스", "top": [{"text": "헬스보이짐 망포점 PT팀장"}, {"text": "헬스보이짐 수내점·수지점 PT팀장"}, {"text": "스포츠 건강관리 전공"}, {"text": "휴먼케어 필라테스 지도자 취득"}, {"text": "생활스포츠지도사 2급 (보디빌딩)"}], "more": [{"text": "기능해부학 자격증"}, {"text": "체형평가 과정 수료"}, {"text": "MER 과정 수료"}, {"text": "MIT 과정 수료"}, {"text": "기능성 트레이닝 과정 수료"}, {"text": "골프 필라테스 과정 수료"}, {"text": "산전/산후 필라테스 자격증"}, {"text": "스포츠 마사지/테이핑 자격증"}], "hasMore": true, "moreCount": 8}, {"role": "TRAINER", "name": "양재영", "photo": "images/hb/x_fe74101049dbf037e583e5e1b1da9a80.jpg", "tags": "파워리프팅 · 기능해부학 · 수영", "top": [{"text": "FISAF Certified Personal Trainer 1급"}, {"text": "IPF Powerlifting Personal Trainer"}, {"text": "FISAF Functional Anatomy"}, {"text": "수원 NPCA 퍼스트 타이머 4위 · 노비스 4위"}, {"text": "라이프가드 (대한협회)"}], "more": [{"text": "헬스보이짐 신봉점 트레이너"}, {"text": "제이앤피코퍼레이션 수영강사"}, {"text": "와이풀와이에스씨 수영강사"}, {"text": "아쿠아스타 수영강사"}], "hasMore": true, "moreCount": 4}, {"role": "TRAINER", "name": "김연지", "photo": "images/hb/x_6ba06090267ca9ebb16ee61af5afc2ed.jpg", "tags": "필라테스 · 근막이완 · 컨디셔닝", "top": [{"text": "헬스보이짐 망포점 트레이너"}, {"text": "헬스보이짐 평택역점 트레이너"}, {"text": "체육학 전공"}, {"text": "휴먼케어 필라테스 지도자 과정 수료"}, {"text": "기능해부학 교육 수료"}], "more": [{"text": "패시브 스트레칭"}, {"text": "대한적십자 응급처치(CPR/AED) 수료"}, {"text": "CFA 컨디셔닝케어 교육 수료"}, {"text": "베이스텀 근막이완 교육 수료"}, {"text": "SLT 근육 이완 테크닉(Muscle Release Techniques) 교육 수료"}], "hasMore": true, "moreCount": 5}, {"role": "TRAINER", "name": "김민규", "photo": "images/hb/x_8633c5d1c94b7c3c4a39002236cf6437.jpg", "tags": "보디빌딩 · 근막이완 · 영양", "top": [{"text": "헬스보이짐 망포점 트레이너"}, {"text": "생활스포츠지도사 2급 (보디빌딩)"}, {"text": "IFBB PRO 트레이너 과정 이수"}, {"text": "영양학 교육 수료"}, {"text": "근막이완 트레이닝 수료"}], "more": [{"text": "기능해부학 교육 수료"}, {"text": "더블에스휘트니스 인계점 트레이너"}, {"text": "소도구 트레이닝 교육 수료"}, {"text": "패시브 스트레칭 교육 수료"}, {"text": "근막경선해부학 교육 수료"}, {"text": "Zero to Break 교육 수료"}], "hasMore": true, "moreCount": 6}];
     return { painLevels: painLevels, painNote: painNote, painHigh: painHigh, sendText: sendText, sendLead: sendLead, sendKakao: sendKakao, sendShowMsg: sendShowMsg, sendMsg: sendMsg, sendShowBox: sendShowBox, exGroups: exGroups, spinPlayLabel: st.auto ? '멈춤' : '자동 회전', spinToggle: function () { self.setState({ auto: !st.auto }); }, spinDown: function (e) { self._sx = e && e.clientX != null ? e.clientX : null; if (self._sx !== null && st.auto) self.setState({ auto: false }); }, spinUp: function (e) { if (self._sx === null || !e) { self._sx = null; return; } var steps = Math.round((self._sx - e.clientX) / 36); self._sx = null; if (steps) self.setState({ turn: turn + steps + 800, auto: false }); }, spinCancel: function () { self._sx = null; }, spinSrc: TURN[turn], spinAlt: '바른 자세 근육 그림, ' + TURN_LAB[turn] + ' 방향', spinLabel: TURN_LAB[turn] + ' · ' + (turn * 45) + '°', spinDots: spinDots, spinPrev: function () { self.setState({ turn: turn + 7, auto: false }); }, spinNext: function () { self.setState({ turn: turn + 1, auto: false }); }, areaLabel: cur.label, sides: sides, views: views, imgs: imgs, hasImg: imgs.length > 0, noImg: imgs.length === 0, imgNote: imgNote, hasMore: !!moreSrc, moreSrc: moreSrc, tabs: tabs, showMove: tab === 'move', showBody: tab === 'body', showPilates: tab === 'pilates', areas: areas, areaQuestion: cur.label + '의 어느 부분이 불편하신가요?', areaNote: cur.note, subs: cur.subs, situations: situations, postures: postures, noPosture: postureResults.length === 0, postureResults: postureResults, goals: goals, levels: levels, noGoal: goalResults.length === 0, goalResults: goalResults, levelNote: levelNote, teachers: teachers };
   }
 }

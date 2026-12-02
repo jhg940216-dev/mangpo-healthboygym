@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://mangpo-healthboygym.vercel.app/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E3A2F'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23F5F0E8' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <style>
   :root{
     --bg:#F5F0E8; --surface:#EBE3D6; --deep:#2E3A2F; --text:#26251F;
@@ -35,8 +35,10 @@
   .card h2{margin:0;font-family:'Noto Serif KR',serif;font-weight:500;font-size:22px;color:var(--deep)}
   .card h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent);font-size:24px;margin-right:8px}
   .hint{margin:0;font-size:14px;color:var(--muted)}
-  .chips{display:flex;flex-wrap:wrap;gap:10px}
-  .chip{min-height:48px;padding:12px 20px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer;background:transparent;color:var(--text);border:1px solid var(--line)}
+  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .chip{min-height:52px;padding:10px 12px;border-radius:14px;font:inherit;font-size:15px;line-height:1.4;text-align:center;cursor:pointer;background:#fff;color:var(--text);border:1px solid #D6CBB8;word-break:keep-all}
+  @media(min-width:640px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:520px){.card{padding:28px 18px}.card h2{font-size:20px}}
   .chip[aria-pressed="true"]{background:var(--deep);color:var(--bg);border-color:var(--deep)}
   .chip:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:inherit;font-size:15px;background:#fff;color:var(--text)}
@@ -241,6 +243,6 @@
 <div class="gf-bottom"><span>© <span id="year">2026</span> 헬스보이짐앤필라걸 망포점</span><a href="privacy.html">개인정보처리방침</a></div>
 </div></footer>
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="assets/site.js?v=1"></script>
+<script defer src="assets/site.js?v=3"></script>
 </body>
 </html>
