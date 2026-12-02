@@ -45,6 +45,7 @@
  "sameAs":["https://pf.kakao.com/_LEXxaG","https://m.place.naver.com/place/1098086539","https://map.naver.com/p/entry/place/1098086539"]}
 </script>
 <link rel="stylesheet" href="assets/site.css?v=3">
+<style>/* 메인 세로 영상 */.hero-video{position:relative;width:min(360px,78vw);aspect-ratio:9/16;margin:40px auto 56px;border-radius:22px;overflow:hidden;background:#26302A;box-shadow:0 18px 50px rgba(0,0,0,.35)}.hero-video video{width:100%;height:100%;object-fit:cover;display:block}.hero-sound{position:absolute;right:12px;bottom:12px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(20,24,21,.62);color:#F5F0E8;font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}.hero-sound:focus-visible{outline:2px solid #F5F0E8;outline-offset:2px}</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -69,7 +70,7 @@
     <a class="more" href="#why" data-track="hero_explore">시설 및 프로그램 알아보기</a>
   </div>
   <p class="hero-loc reveal"><span class="nw">헬스보이짐앤필라걸 망포점</span><span class="d-sep"> · </span><br class="mb"><span class="nw">평일 06:00–24:00</span> · <span class="nw">주말·공휴일 08:00–21:00</span></p>
-  <div class="hero-media ph reveal" data-file="images/hero.jpg"><img src="images/hero.jpg" alt="헬스보이짐앤필라걸 망포점 운동 공간" width="1600" height="900" fetchpriority="high" onerror="this.remove()"></div>
+  <div class="hero-video reveal"><video src="images/hero.mp4" poster="images/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="헬스보이짐앤필라걸 망포점 시설 둘러보기 영상 (헬스장·스트레칭존·필라테스·탈의실)"></video><button class="hero-sound" type="button" aria-pressed="false">소리 켜기</button></div>
 </section>
 
 <!-- 02 WHY HBG -->
@@ -182,5 +183,6 @@
 
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="assets/site.js?v=3"></script>
+<script>(function(){var w=document.querySelector(".hero-video");if(!w)return;var v=w.querySelector("video"),b=w.querySelector(".hero-sound");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true;}b.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted){v.play();}b.textContent=v.muted?"소리 켜기":"소리 끄기";b.setAttribute("aria-pressed",String(!v.muted));});})();</script>
 </body>
 </html>
