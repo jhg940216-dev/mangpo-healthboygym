@@ -296,3 +296,24 @@ var CENTER = '헬스보이짐앤필라걸 망포점';
 
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* 메인 영상: 다른 페이지 갔다가 돌아와도(뒤로 가기 포함) 다시 자동 재생 */
+(function () {
+  var vids = document.querySelectorAll('.hero-video video');
+  if (!vids.length) return;
+  function playAll() {
+    vids.forEach(function (v) {
+      v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.playsInline = true;
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+  playAll();
+  window.addEventListener('pageshow', playAll);            // 뒤로 가기(bfcache) 복귀
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) playAll(); });
+  window.addEventListener('focus', playAll);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) playAll(); }); }, { threshold: 0.2 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+  ['touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, playAll, { passive: true, once: true }); });
+})();
