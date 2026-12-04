@@ -27,7 +27,13 @@
 .coach-ba a{display:block;border-radius:12px;overflow:hidden}.coach-ba img{width:100%;display:block}
 @media(max-width:720px){.ba-grid{grid-template-columns:repeat(2,1fr);gap:10px}.ba-grid figcaption{padding:8px 10px 12px;font-size:13px}.ba-grid figcaption b{font-size:14px}}
 </style>
-<style>section[hidden]{display:none!important}</style>
+<style>section[hidden]{display:none!important}
+.rv-grid{max-width:1100px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rv-grid figure{margin:0;background:#fff;border-radius:18px;overflow:hidden}
+.rv-grid a{display:block;background:#111}.rv-grid img{width:100%;height:auto;display:block}
+.rv-grid figcaption{padding:10px 14px 14px;font-size:13.5px;line-height:1.45;color:var(--ink2)}.rv-grid figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:700;margin-bottom:2px}
+@media(max-width:900px){.rv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 20px 8px;-webkit-overflow-scrolling:touch}.rv-grid figure{flex:0 0 72%;scroll-snap-align:center}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -52,32 +58,13 @@
 <p class="note" style="max-width:980px;margin:16px auto 0;padding:0 20px">사진은 회원님의 게시 동의를 받아 소개합니다. 결과는 개인의 몸 상태와 꾸준함에 따라 다를 수 있습니다.</p>
 </section>
 
-<!-- 후기 추가: <figure class="quote-card"> ~ </figure> 묶음을 복사해 붙여넣으세요. 실제 후기·출처·게시 동의를 확인한 것만 올려주세요. -->
-<!-- 후기 받으면 hidden 지우기 -->
-<section class="section" hidden>
-  <h2 class="reveal">시설 및 운동 환경</h2>
-  <div class="quotes" style="padding:0">
-    <figure class="quote-card reveal" style="background:var(--bg2)"><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
-    <figure class="quote-card reveal" style="background:var(--bg2)"><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
-  </div>
+<section class="section" id="naver">
+<div class="sec-head reveal"><span class="eyebrow">Naver Place</span><h2>네이버 플레이스 실제 후기</h2><p>회원님들이 네이버 플레이스에<br class="mb"> 직접 남겨주신 후기예요.</p></div>
+<div class="rv-grid"><figure class="reveal"><a href="images/review-1-park.jpg" target="_blank" rel="noopener"><img src="images/review-1-park.jpg" alt="네이버 플레이스 후기 · 박세윤 PT 팀장 · 워킹맘, 여성 몸을 잘 쓰도록 체계적으로 설명해주셔서 2개월에 5kg 감량" loading="lazy" width="640" height="985"></a><figcaption><b>“2개월 정도에 5kg 빠졌어요”</b>박세윤 PT 팀장</figcaption></figure><figure class="reveal"><a href="images/review-3-yang.jpg" target="_blank" rel="noopener"><img src="images/review-3-yang.jpg" alt="네이버 플레이스 후기 · 양재영 트레이너 · 거북목·라운드숄더가 신경 쓰였는데 3대·5대 운동 PT로 운동에 대한 두려움이 줄었어요" loading="lazy" width="640" height="985"></a><figcaption><b>“원리를 알려 주는 선생님”</b>양재영 트레이너</figcaption></figure><figure class="reveal"><a href="images/review-5-kimyj.jpg" target="_blank" rel="noopener"><img src="images/review-5-kimyj.jpg" alt="네이버 플레이스 후기 · 김연지 트레이너 · 허리·무릎이 안 좋아도 꼼꼼한 피드백과 운동일지로 원하는 자세로 운동" loading="lazy" width="640" height="985"></a><figcaption><b>“요즘엔 아프지도 않아요”</b>김연지 트레이너</figcaption></figure><figure class="reveal"><a href="images/review-7-park.jpg" target="_blank" rel="noopener"><img src="images/review-7-park.jpg" alt="네이버 플레이스 후기 · 박세윤 PT 팀장 · 결혼을 앞두고 다이어트 목적으로 등록해 수업·개인운동·식단으로 10kg 감량" loading="lazy" width="640" height="985"></a><figcaption><b>“결혼 앞두고 10kg 감량”</b>박세윤 PT 팀장</figcaption></figure><figure class="reveal"><a href="images/review-2-pt.jpg" target="_blank" rel="noopener"><img src="images/review-2-pt.jpg" alt="네이버 플레이스 후기 · PT 회원 · 늦은 시간 피곤한 날에도 선생님이 에너지 넘치게 이끌어주셔서 1년째 꾸준히 운동" loading="lazy" width="640" height="985"></a><figcaption><b>“1년째 꾸준히 다니는 이유”</b>PT 회원</figcaption></figure><figure class="reveal"><a href="images/review-4-park.jpg" target="_blank" rel="noopener"><img src="images/review-4-park.jpg" alt="네이버 플레이스 후기 · 박세윤 PT 팀장 · 어느 부분에 힘을 줘야 하는지 알려주시고 격려해주셔서 끝까지 해냈어요" loading="lazy" width="640" height="985"></a><figcaption><b>“자세를 하나하나 꼼꼼하게”</b>박세윤 PT 팀장</figcaption></figure><figure class="reveal"><a href="images/review-8-kimyj.jpg" target="_blank" rel="noopener"><img src="images/review-8-kimyj.jpg" alt="네이버 플레이스 후기 · 김연지 트레이너 · 밝은 에너지로 수업해주시고 능력치를 고려해 운동 강도를 설정해주세요" loading="lazy" width="640" height="985"></a><figcaption><b>“연지쌤이랑 하는 운동 즐거워요”</b>김연지 트레이너</figcaption></figure><figure class="reveal"><a href="images/review-6-pt.jpg" target="_blank" rel="noopener"><img src="images/review-6-pt.jpg" alt="네이버 플레이스 후기 · PT 회원 · 몸 상태와 목적에 맞춰 알려주시고 식단·체중 관리까지 신경 써주셔서 2달 만에 8kg 증량" loading="lazy" width="640" height="985"></a><figcaption><b>“2달 만에 8kg 증량”</b>PT 회원</figcaption></figure></div>
+<p class="note" style="max-width:980px;margin:16px auto 0;padding:0 20px;text-align:center">얼굴은 가려서 소개합니다. 원문은 네이버 플레이스에서 확인하실 수 있어요.</p>
 </section>
-<!-- 후기 받으면 hidden 지우기 -->
-<section class="section" hidden>
-  <h2 class="reveal">PT 지도와 회원관리</h2>
-  <div class="quotes" style="padding:0">
-    <figure class="quote-card reveal" style="background:var(--bg2)"><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
-    <figure class="quote-card reveal" style="background:var(--bg2)"><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
-  </div>
-</section>
-<!-- 후기 받으면 hidden 지우기 -->
-<section class="section" hidden>
-  <h2 class="reveal">그룹·개인 필라테스 수업</h2>
-  <div class="quotes" style="padding:0">
-    <figure class="quote-card reveal" style="background:var(--bg2)"><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
-    <figure class="quote-card reveal" style="background:var(--bg2)"><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
-  </div>
-  <p class="note">후기는 회원님 개인의 경험이며, 운동 결과는 개인의 몸 상태와 꾸준함에 따라 다를 수 있습니다.</p>
-</section>
+
+
 
 <section class="bottom"><span class="eyebrow">More reviews</span><h2>더 많은 후기는<br>네이버 · 구글에서.</h2><p>편한 곳을 골라 다른 회원님들의 이야기를 확인해 보세요.</p><div class="cta-row review-pick"><a class="btn" href="#" data-link="review" data-track="reviews_place">네이버 후기 보기</a><a class="btn ghost" href="#" data-link="google" data-track="reviews_google">구글 리뷰 보기</a><span class="row-break"></span><button class="more" type="button" data-consult="consult">무료 운동 상담</button></div></section>
 </main>
