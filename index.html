@@ -64,6 +64,7 @@
 .bc-pop-box a.img{display:block;overflow:hidden;min-height:0}.bc-pop-box img{width:100%;display:block;max-height:70vh;object-fit:cover;object-position:top}
 .bc-pop-cta{display:block;text-align:center;background:#F2C200;color:#1E1E1C;font-weight:800;font-size:16px;padding:14px;text-decoration:none}
 .bc-pop-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:36px;cursor:pointer}
+.bc-pop-today{display:block;width:100%;background:#1E1E1C;color:#D9D2C5;border:0;font-size:14px;padding:12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -215,6 +216,7 @@
     <button class="bc-pop-x" type="button" aria-label="닫기">×</button>
     <a class="img" href="bodychallenge.html" data-track="bc_popup_img"><img src="images/bodychallenge_poster.jpg" alt="헬스보이짐 바디챌린지 36기 모집 · 총 상금 3000만원"></a>
     <a class="bc-pop-cta" href="bodychallenge.html" data-track="bc_popup_cta">36기 참가 안내 보기 ›</a>
+    <button class="bc-pop-today" type="button">오늘 하루 보지 않기</button>
   </div>
 </div>
 <script>
@@ -223,12 +225,16 @@
   var timer=null;
   function show(){ pop.classList.add('on'); pop.setAttribute('aria-hidden','false'); }
   function hide(){ pop.classList.remove('on'); pop.setAttribute('aria-hidden','true'); }
-  function arm(){ clearTimeout(timer); hide(); timer=setTimeout(show,5000); }
+  var KEY='bcPopHide';
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+  function skipped(){ try{ return localStorage.getItem(KEY)===today(); }catch(e){ return false; } }
+  function arm(){ clearTimeout(timer); hide(); if(skipped()) return; timer=setTimeout(show,5000); }
+  pop.querySelector('.bc-pop-today').addEventListener('click',function(){ try{ localStorage.setItem(KEY,today()); }catch(e){} clearTimeout(timer); hide(); });
   pop.querySelector('.bc-pop-x').addEventListener('click',hide);
   pop.addEventListener('click',function(e){ if(e.target===pop) hide(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
   window.addEventListener('pageshow',arm);
-  document.addEventListener('visibilitychange',function(){ if(document.hidden){ clearTimeout(timer); } else if(!pop.classList.contains('on')){ timer=setTimeout(show,5000); } });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ clearTimeout(timer); } else if(!pop.classList.contains('on') && !skipped()){ timer=setTimeout(show,5000); } });
   window.addEventListener('pagehide',function(){ clearTimeout(timer); hide(); });
 })();
 </script>
