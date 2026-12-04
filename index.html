@@ -48,6 +48,23 @@
 <style>/* 메인 세로 영상 */.hero-video{position:relative;width:min(360px,78vw);aspect-ratio:9/16;margin:40px auto 56px;border-radius:22px;overflow:hidden;background:#26302A;box-shadow:0 18px 50px rgba(0,0,0,.35)}.hero-video video{width:100%;height:100%;object-fit:cover;display:block}.hero-sound{position:absolute;right:12px;bottom:12px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(20,24,21,.62);color:#F5F0E8;font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}.hero-sound:focus-visible{outline:2px solid #F5F0E8;outline-offset:2px}</style>
 <style>.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.badges span{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;background:#2E3A2F;color:#F5F0E8;font-size:13px;font-weight:600;line-height:1.3}.badges span::before{content:"✓";color:#D9B99B;font-size:12px}
 </style>
+<style>
+.quotes[hidden],section[hidden]{display:none!important}
+.bc-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;background:#1E1E1C;color:#F5F0E8;padding:16px 20px;text-decoration:none;text-align:center}
+.bc-b-tag{background:#F2C200;color:#1E1E1C;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.bc-b-txt{font-size:17px;font-weight:600}.bc-b-txt strong{color:#F2C200;font-size:21px;font-weight:800}
+.bc-b-go{font-size:14px;color:#D9B99B;font-weight:600}
+.ba-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:980px;margin:0 auto}
+.ba-strip a{display:block;border-radius:16px;overflow:hidden}.ba-strip img{width:100%;display:block}
+@media(max-width:720px){.ba-strip{grid-template-columns:repeat(3,1fr);gap:6px;padding:0 4px}.ba-strip a{border-radius:10px}}
+.bc-pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,20,18,.62);opacity:0;pointer-events:none;transition:opacity .3s}
+.bc-pop.on{opacity:1;pointer-events:auto}
+.bc-pop-box{position:relative;width:min(380px,100%);max-height:88vh;display:flex;flex-direction:column;background:#1E1E1C;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);transform:translateY(16px);transition:transform .3s}
+.bc-pop.on .bc-pop-box{transform:none}
+.bc-pop-box a.img{display:block;overflow:hidden;min-height:0}.bc-pop-box img{width:100%;display:block;max-height:70vh;object-fit:cover;object-position:top}
+.bc-pop-cta{display:block;text-align:center;background:#F2C200;color:#1E1E1C;font-weight:800;font-size:16px;padding:14px;text-decoration:none}
+.bc-pop-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:36px;cursor:pointer}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -74,6 +91,9 @@
   <p class="hero-loc reveal"><span class="nw">헬스보이짐앤필라걸 망포점</span><span class="d-sep"> · </span><br class="mb"><span class="nw">평일 06:00–24:00</span> · <span class="nw">주말·공휴일 08:00–21:00</span></p>
   <div class="hero-video reveal"><video src="images/hero.mp4" poster="images/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="헬스보이짐앤필라걸 망포점 시설 둘러보기 영상 (헬스장·스트레칭존·필라테스·탈의실)"></video><button class="hero-sound" type="button" aria-pressed="false">소리 켜기</button></div>
 </section>
+
+<!-- 바디챌린지 배너 -->
+<a class="bc-banner" href="bodychallenge.html" data-track="bc_banner"><span class="bc-b-tag">36기 모집 중</span><span class="bc-b-txt"><b>바디챌린지</b> 총 상금 <strong>3,000만원</strong></span><span class="bc-b-go">자세히 보기 ›</span></a>
 
 <!-- 02 WHY HBG -->
 <section class="sec alt" id="why">
@@ -152,12 +172,13 @@
 <!-- 07 회원 후기 -->
 <section class="sec" id="reviews">
   <div class="sec-head reveal"><span class="eyebrow">Member stories</span><h2>우리가 제공하는 서비스는<br>회원의 경험으로 증명됩니다.</h2><p>회원님이 직접 남기고 게시에 동의해 주신 후기만 소개합니다.</p></div>
-  <div class="quotes">
+  <div class="ba-strip reveal"><a href="reviews.html#before-after"><img src="images/ba-kimmg-30d-1.jpg" alt="김민규 트레이너 회원 30일 다이어트 113kg에서 91kg" loading="lazy"></a><a href="reviews.html#before-after"><img src="images/ba-yang-10w-1.jpg" alt="양재영 트레이너 회원 10주 다이어트 105kg에서 83kg" loading="lazy"></a><a href="reviews.html#before-after"><img src="images/ba-park-wedding-1.jpg" alt="박세윤 PT 팀장 회원 웨딩 다이어트" loading="lazy"></a></div>
+  <!-- 후기 받으면 hidden 지우기 --><div class="quotes" hidden>
     <figure class="quote-card reveal"><span class="eyebrow">시설 및 운동 환경</span><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
     <figure class="quote-card reveal"><span class="eyebrow">PT 지도와 회원관리</span><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
     <figure class="quote-card reveal"><span class="eyebrow">그룹·개인 필라테스 수업</span><blockquote><span class="tbd">[실제 회원 후기 원문 확인 필요]</span></blockquote><figcaption>네이버 플레이스 · <span class="tbd">[작성자 표기·날짜]</span></figcaption></figure>
   </div>
-  <div class="tiles-foot cta-row reveal" style="justify-content:center"><a class="btn ghost" href="reviews.html">회원 후기 더 보기</a><span class="row-break"></span><a class="more" href="#" data-link="review" data-track="home_place">네이버 후기</a><a class="more" href="#" data-link="google" data-track="home_google">구글 리뷰</a></div>
+  <div class="tiles-foot cta-row reveal" style="justify-content:center"><a class="btn ghost" href="reviews.html#before-after">변화 사례 더 보기</a><span class="row-break"></span><a class="more" href="#" data-link="review" data-track="home_place">네이버 후기</a><a class="more" href="#" data-link="google" data-track="home_google">구글 리뷰</a></div>
 </section>
 
 <!-- 08 상담 및 체험 신청 -->
@@ -187,5 +208,29 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="assets/site.js?v=4"></script>
 <script>(function(){var w=document.querySelector(".hero-video");if(!w)return;var v=w.querySelector("video"),b=w.querySelector(".hero-sound");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true;}b.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted){v.play();}b.textContent=v.muted?"소리 켜기":"소리 끄기";b.setAttribute("aria-pressed",String(!v.muted));});})();</script>
+
+<!-- 바디챌린지 팝업: 메인에 5초 머물면 표시 (다른 페이지 갔다 와도 다시) -->
+<div class="bc-pop" id="bcPop" role="dialog" aria-modal="true" aria-label="바디챌린지 36기 모집" aria-hidden="true">
+  <div class="bc-pop-box">
+    <button class="bc-pop-x" type="button" aria-label="닫기">×</button>
+    <a class="img" href="bodychallenge.html" data-track="bc_popup_img"><img src="images/bodychallenge_poster.jpg" alt="헬스보이짐 바디챌린지 36기 모집 · 총 상금 3000만원"></a>
+    <a class="bc-pop-cta" href="bodychallenge.html" data-track="bc_popup_cta">36기 참가 안내 보기 ›</a>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('bcPop'); if(!pop) return;
+  var timer=null;
+  function show(){ pop.classList.add('on'); pop.setAttribute('aria-hidden','false'); }
+  function hide(){ pop.classList.remove('on'); pop.setAttribute('aria-hidden','true'); }
+  function arm(){ clearTimeout(timer); hide(); timer=setTimeout(show,5000); }
+  pop.querySelector('.bc-pop-x').addEventListener('click',hide);
+  pop.addEventListener('click',function(e){ if(e.target===pop) hide(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
+  window.addEventListener('pageshow',arm);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ clearTimeout(timer); } else if(!pop.classList.contains('on')){ timer=setTimeout(show,5000); } });
+  window.addEventListener('pagehide',function(){ clearTimeout(timer); hide(); });
+})();
+</script>
 </body>
 </html>
