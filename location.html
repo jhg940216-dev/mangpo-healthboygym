@@ -30,6 +30,7 @@
  "sameAs":["https://pf.kakao.com/_LEXxaG","https://m.place.naver.com/place/1098086539","https://map.naver.com/p/entry/place/1098086539"]}
 </script>
 <link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/cform.css?v=1">
 <style>/* 사진 2장 칸: 위·아래로 나눠 보여줌 */.zone .ph-duo img{inset:auto;left:0;right:0;height:calc(50% - 1px)}.zone .ph-duo img:first-child{top:0}.zone .ph-duo img+img{bottom:0}</style>
 </head>
 <body>
@@ -88,6 +89,36 @@
   <p class="note">방문 전 카카오톡으로 상담 일정을 알려주시면 기다리지 않고 상담받으실 수 있어요.</p>
 </section>
 
+<section class="section" id="consult"><div class="sec-head reveal"><span class="eyebrow">Consultation</span><h2>방문 전, 상담부터 신청하세요</h2><p>연락처를 남겨주시면 방문 시간을 함께 정해 드려요.</p></div>
+<div class="cform-wrap reveal" id="consult-form">
+  <form class="cform" novalidate>
+    <h3>상담 신청</h3>
+    <p class="cf-lead">이름과 연락처를 남겨주시면<br class="mb"> 담당 선생님이 연락드려요.</p>
+    <p class="cf-error" role="alert" hidden></p>
+    <label class="cf-field"><span>이름<em>필수</em></span><input type="text" name="name" autocomplete="name" maxlength="20" required></label>
+    <label class="cf-field"><span>연락처<em>필수</em></span><input type="tel" name="phone" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" required></label>
+    <fieldset class="cf-chips"><legend>관심 운동<em>선택</em></legend><div class="row">
+      <label><input type="radio" name="interest" value="아직 고민 중" checked><span>아직 고민 중</span></label>
+      <label><input type="radio" name="interest" value="헬스"><span>헬스</span></label>
+      <label><input type="radio" name="interest" value="PT"><span>PT</span></label>
+      <label><input type="radio" name="interest" value="필라테스"><span>필라테스</span></label>
+    </div></fieldset>
+    <div class="cf-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="cf-consent">
+      <label><input type="checkbox" name="consent" required><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
+      <details><summary>수집 항목과 이용 목적 보기</summary>
+        <dl><dt>수집 주체</dt><dd>헬스보이짐앤필라걸 망포점</dd><dt>목적</dt><dd>상담 접수, 상담·방문 일정 안내</dd><dt>항목</dt><dd>이름·연락처(필수), 관심 운동(선택)</dd><dt>보유 기간</dt><dd>상담 종료 후 1년 또는 삭제 요청 시까지</dd></dl>
+        <p class="cf-refuse">동의하지 않으셔도 되지만, 온라인 신청은 어려워요. 전화나 카카오톡으로 상담하실 수 있어요. 삭제 요청: 010-2946-2275</p>
+      </details>
+    </div>
+    <button class="cf-submit" type="submit">상담 신청 <span aria-hidden="true">↗</span></button>
+    <p class="cf-note">상담 신청이며, 결제나 방문 예약 확정이 아닙니다.<br>바로 문의는 <a href="tel:01029462275">010-2946-2275</a></p>
+  </form>
+  <div class="cform cf-success" tabindex="-1" hidden><div class="cf-check" aria-hidden="true">✓</div><b>신청이 접수됐어요</b><p>남겨주신 번호로<br class="mb"> 담당 선생님이 연락드릴게요.</p></div>
+</div>
+
+</section>
+
 <section class="bottom"><span class="eyebrow">Visit</span><h2>방문 전,<br>상담 일정부터 잡아보세요.</h2><p>원하는 시간에 맞춰 체성분 분석과 운동 상담을 준비해 둘게요.</p><div class="cta-row"><button class="btn" type="button" data-consult="consult" data-track="bottom_consult">무료 운동 상담</button><button class="more" type="button" data-consult="membership">이용권 안내</button></div></section>
 </main>
 
@@ -101,5 +132,6 @@
 </div></footer>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="assets/site.js?v=3"></script>
+<script defer src="assets/cform.js?v=1"></script>
 </body>
 </html>
