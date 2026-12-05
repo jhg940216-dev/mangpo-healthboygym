@@ -1,7 +1,7 @@
 /* 상담 신청서 — 구글 시트(Apps Script 웹 앱)로 접수.
    ENDPOINT가 비어 있으면 카카오톡 상담으로 대신 보냅니다. */
 (function(){
-  var ENDPOINT = ''; // ← 점장님 Apps Script 웹 앱 URL (…/exec) 붙여넣기
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxXkJWA6cMsYKNVseMYh2odzvjQ53OYoOBEImCA35HyKz-7ayJMstB3HdfBB-d4fnpv/exec'; // 망포점 WPT 배정시트 (윤아 계정 Apps Script)
   var KAKAO = 'https://pf.kakao.com/_LEXxaG/chat';
   function uid(){ try{ return crypto.randomUUID(); }catch(e){ return Date.now().toString(36)+Math.random().toString(36).slice(2); } }
   function track(n,l){ try{ if(window.va) window.va('event',{name:n,data:{label:l||''}}); }catch(e){} }
