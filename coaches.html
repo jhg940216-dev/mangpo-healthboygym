@@ -28,6 +28,7 @@
 .coach-ba a{display:block;border-radius:12px;overflow:hidden}.coach-ba img{width:100%;display:block}
 @media(max-width:720px){.ba-grid{grid-template-columns:repeat(2,1fr);gap:10px}.ba-grid figcaption{padding:8px 10px 12px;font-size:13px}.ba-grid figcaption b{font-size:14px}}
 </style>
+<style>/* FC팀 */.fc-grid{max-width:var(--max);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.fc-card{background:var(--bg2);border-radius:var(--r);padding:clamp(16px,2.4vw,24px);text-align:center}.fc-card .ph{aspect-ratio:4/5;border-radius:var(--rs);max-width:240px;margin:0 auto}.fc-card h3{font-size:clamp(20px,2.2vw,24px);letter-spacing:-.03em;margin:14px 0 4px}.fc-card h3 small{font-size:.6em;color:var(--ink3);margin-left:6px;font-weight:600}.fc-card p{margin:0;color:var(--ink2);font-size:15px;line-height:1.5}@media(max-width:720px){.fc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fc-card p{font-size:13.5px}}</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -153,6 +154,17 @@
 <div class="cta-row"><button class="btn" type="button" data-consult="consult" data-interest="퍼스널 트레이닝" data-track="coach_consult">이은비 트레이너와 상담</button></div>
 </div>
 </article></div>
+
+<!-- FC팀: <article class="fc-card"> 묶음을 복사해 이름·사진 파일명만 바꾸세요. -->
+<section class="section fc-sec" id="fc">
+<div class="sec-head reveal"><span class="eyebrow">Member care team</span><h2>FC팀</h2><p>첫 상담부터 등록, 운동하는 동안의 회원 관리까지<br class="mb"> FC 선생님들이 함께합니다.</p></div>
+<div class="fc-grid">
+<article class="fc-card reveal" id="fc-ahn"><div class="ph" data-file="images/fc-ahn.jpg"><img src="images/fc-ahn.jpg" alt="헬스보이짐앤필라걸 망포점 안유정 FC" loading="lazy" onerror="this.remove()"></div><h3>안유정<small>FC</small></h3><p>상담 · 등록 안내 · 회원 관리</p></article>
+<article class="fc-card reveal" id="fc-kimhj"><div class="ph" data-file="images/fc-kimhj.jpg"><img src="images/fc-kimhj.jpg" alt="헬스보이짐앤필라걸 망포점 김휘제 FC" loading="lazy" onerror="this.remove()"></div><h3>김휘제<small>FC</small></h3><p>상담 · 등록 안내 · 회원 관리</p></article>
+<article class="fc-card reveal" id="fc-kwon"><div class="ph" data-file="images/fc-kwon.jpg"><img src="images/fc-kwon.jpg" alt="헬스보이짐앤필라걸 망포점 권혁준 FC" loading="lazy" onerror="this.remove()"></div><h3>권혁준<small>FC</small></h3><p>상담 · 등록 안내 · 회원 관리</p></article>
+</div>
+<div class="cta-row reveal" style="justify-content:center;margin-top:22px"><button class="btn" type="button" data-consult="consult" data-track="fc_consult">FC 선생님께 상담 받기</button></div>
+</section>
 
 <section class="bottom"><span class="eyebrow">Free consultation</span><h2>나에게 맞는 선생님,<br>상담에서 함께 찾아요.</h2><p>목표와 몸 상태를 들려주시면 맞는 선생님과 프로그램을 안내해 드립니다.</p><div class="cta-row"><button class="btn" type="button" data-consult="consult" data-track="bottom_consult">무료 운동 상담</button><a class="more" href="check.html">내 몸 알아보기</a></div></section>
 </main>
