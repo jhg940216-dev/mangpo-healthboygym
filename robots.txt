@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mangpo-healthboygym.vercel.app/sitemap.xml
+Sitemap: https://healthboymangpo.com/sitemap.xml
