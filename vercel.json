@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mangpo-healthboygym.vercel.app"
+        }
+      ],
+      "destination": "https://healthboymangpo.com/:path*",
+      "permanent": true
+    }
+  ]
+}
