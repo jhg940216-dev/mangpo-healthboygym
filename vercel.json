@@ -10,6 +10,16 @@
       ],
       "destination": "https://healthboymangpo.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/body-check.html",
+      "destination": "/check.html",
+      "permanent": true
+    },
+    {
+      "source": "/body-check",
+      "destination": "/check.html",
+      "permanent": true
     }
   ]
 }
