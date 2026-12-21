@@ -97,7 +97,7 @@ h1,h2,h3,h4{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
 .gf-cols{display:flex;flex-wrap:wrap;gap:0 22px;padding:14px 0;border-bottom:1px solid var(--line)}
 .gf-cols a{color:#3F443E;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .gf-biz{display:flex;flex-wrap:wrap;gap:2px 16px;padding:14px 0 0}
-.gf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:10px}
+.gf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;padding-top:4px}
 .gf-bottom a{color:#3F443E;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 
 /* ======================================================
