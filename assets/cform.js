@@ -20,7 +20,7 @@
       if(!ENDPOINT){
         var msg='[홈페이지 상담 신청]\n이름: '+name+'\n연락처: '+phone+'\n관심 운동: '+interest;
         try{ await navigator.clipboard.writeText(msg); }catch(e){}
-        track('cform_kakao_fallback',interest);
+        track('cform_kakao_fallback',interest); if(window.mpq) window.mpq.push('kakao');
         window.open(KAKAO,'_blank','noopener');
         err.textContent='카카오톡 상담 창을 열었어요. 신청 내용이 복사됐으니 채팅방에 붙여넣어 보내주세요.'; err.hidden=false;
         return;
@@ -33,7 +33,7 @@
         var r=await res.json();
         if(!r.ok) throw new Error(r.error||'접수하지 못했어요. 잠시 후 다시 시도해 주세요.');
         form.reset(); form.hidden=true; ok.hidden=false; ok.focus(); id=uid();
-        track('cform_send',interest);
+        track('cform_send',interest); if(window.mpq) window.mpq.push('form');
       }catch(e){
         err.textContent=(e.name==='AbortError'||e.name==='TypeError')?'접수 결과를 확인하지 못했어요. 연결을 확인하고 다시 눌러주세요. 같은 신청은 중복 접수되지 않아요.':e.message;
         err.hidden=false;
