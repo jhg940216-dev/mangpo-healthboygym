@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>망포점 관리자 통계</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<style>
+:root{color-scheme:light;--bg:#f3f1ea;--card:#fff;--ink:#1c2620;--mute:#5e655f;--line:#dedbd1;--deep:#22302a;--visit:#2a78d6;--conv:#d95926}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--deep);color:#fff;padding:26px 16px 24px}
+.in{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0}
+header p{margin:8px 0 0;color:#cfd8d1;font-size:15px}
+main.in{max-width:1152px;padding:20px 16px 60px}
+h2{font-size:19px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+button,input,select{font:inherit;min-height:44px;border-radius:10px;border:1px solid #c9c6bb;background:#fff;color:var(--ink);padding:8px 14px}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}
+.main{background:var(--deep);border-color:var(--deep);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:10px 0 0 10px;margin:0}.seg button:last-child{border-radius:0 10px 10px 0}
+.seg [aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.tiles .card{margin:0}
+.tiles b{display:block;font-size:34px;line-height:1.15}
+.tiles span{font-size:15px;font-weight:600}.tiles small{display:block;color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.legend{display:flex;gap:18px;font-size:14px;margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.plot{position:relative}svg{display:block;width:100%;height:220px}
+svg text{fill:var(--mute);font-size:13px}
+.tip{position:absolute;top:0;background:var(--deep);color:#fff;border-radius:8px;padding:8px 11px;font-size:14px;pointer-events:none;white-space:nowrap;z-index:2}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;font-size:15px}
+.row em{font-style:normal;color:var(--mute);font-size:14px}
+.track{grid-column:1/-1;height:10px;border-radius:0 4px 4px 0;background:#eeece4}
+.track i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--visit)}
+.act .track i{background:var(--conv)}.act .soft .track i{background:#8b938d}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:600;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+#login{max-width:400px;margin:24px auto}#login label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}#login input{width:100%}#login button{width:100%;margin-top:18px}
+.err{color:#a32018;font-size:15px}
+#stats.busy{opacity:.5}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles .card{padding:14px}.tiles b{font-size:28px}.two{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>망포점 관리자 통계</h1><p>홈페이지 방문이 상담으로 얼마나 이어졌는지 봅니다. 날짜는 한국시간 기준이에요.</p></div></header>
+<main class="in">
+<form class="card" id="login" hidden>
+  <h2>관리자 로그인</h2>
+  <label for="email">이메일</label><input id="email" type="email" autocomplete="username" required>
+  <label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required>
+  <button class="main" id="enter">로그인</button>
+  <p class="err" id="loginErr" role="alert"></p>
+</form>
+<section id="stats" hidden>
+  <div class="bar">
+    <div class="seg" id="unit" role="group" aria-label="묶어 보기"><button type="button" data-u="day">일별</button><button type="button" data-u="week">주별</button><button type="button" data-u="month">월별</button></div>
+    <select id="range" aria-label="기간"><option value="7">최근 7일</option><option value="30">최근 30일</option><option value="90">최근 90일</option><option value="180">최근 180일</option><option value="365">최근 1년</option></select>
+    <button type="button" id="refresh">새로고침</button><button type="button" id="csv">CSV 저장</button><button type="button" id="logout">로그아웃</button>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><h2>방문과 상담 전환</h2><div class="legend"><span><i style="background:var(--visit)"></i>방문</span><span><i style="background:var(--conv)"></i>상담 전환</span></div><div class="plot" id="trend"></div></div>
+  <div class="card"><h2>전환율</h2><p class="sub">방문 100번 중 상담으로 이어진 비율</p><div class="plot" id="rate"></div></div>
+  <div class="two">
+    <div class="card act"><h2>어떤 버튼을 눌렀나</h2><p class="sub">그 행동을 한 방문 수. 한 방문이 여러 개를 누르면 각각 세요.</p><div id="acts"></div></div>
+    <div class="card"><h2>어디서 들어왔나</h2><p class="sub">방문 수와 상담 전환</p><div id="sources"></div></div>
+    <div class="card"><h2>어떤 페이지를 봤나</h2><p class="sub">본 방문 수와 그 페이지에서 누른 전환</p><div id="pages"></div></div>
+    <div class="card"><h2>어떤 기기로 봤나</h2><p class="sub">방문 수와 상담 전환</p><div id="devices"></div></div>
+  </div>
+  <div class="card"><h2>기간별 상세</h2><div class="scroll"><table><thead><tr><th>기간</th><th>방문</th><th>전환</th><th>전환율</th><th>상담 신청</th><th>카톡</th><th>전화</th><th>네이버 예약</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+  <p class="sub">상담 전환은 상담 신청 접수, 카톡 상담·전화·네이버 예약 버튼 클릭 중 하나라도 한 방문이에요. 상담 신청은 실제 접수된 것이고, 나머지는 버튼을 누른 것까지만 알 수 있어서 실제 통화나 예약 수와 달라요. 이 브라우저에서 로그인하면 이후 내 방문은 통계에서 빠져요.</p>
+</section>
+</main>
+<script src="assets/stats-config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), C = window.MP_STATS || {}, base = (C.url || '').replace(/\/$/, '');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const n = x => Number(x).toLocaleString('ko-KR'), pct = (a, b) => b ? a / b * 100 : 0;
+const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10);
+const todayKST = () => Date.parse(iso(Date.now() + 9 * 36e5));
+let unit = 'day', data = null, auth = null, seq = 0;
+
+/* ── 로그인 ── */
+const KEY = 'mpAdmin';
+try { auth = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+const keep = a => { auth = a; try { a ? localStorage.setItem(KEY, JSON.stringify(a)) : localStorage.removeItem(KEY); } catch (e) {} };
+const post = (path, body, token) => fetch(base + path, { method: 'POST',
+  headers: Object.assign({ 'Content-Type': 'application/json', apikey: C.key }, token ? { Authorization: 'Bearer ' + token } : {}), body: JSON.stringify(body) });
+async function sign(grant, body) {
+  const r = await post('/auth/v1/token?grant_type=' + grant, body), j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error('auth'); e.status = r.status; throw e; }
+  keep({ access: j.access_token, refresh: j.refresh_token });
+}
+async function load(from, to, u) {
+  const q = () => post('/rest/v1/rpc/mp_stats', { p_from: from, p_to: to, p_unit: u }, auth.access);
+  let r = await q();
+  if (r.status === 401) { await sign('refresh_token', { refresh_token: auth.refresh }); r = await q(); }
+  if (r.status === 403) throw new Error('이 계정은 통계 보기 권한이 없어요. mp_admins에 등록됐는지 확인해 주세요.');
+  if (!r.ok) throw new Error('통계를 불러오지 못했어요. 잠시 후 새로고침해 주세요.');
+  return r.json();
+}
+function view(on) { $('login').hidden = on; $('stats').hidden = !on; }
+$('login').addEventListener('submit', async e => {
+  e.preventDefault(); $('loginErr').textContent = ''; $('enter').disabled = true;
+  try {
+    await sign('password', { email: $('email').value.trim(), password: $('password').value });
+    try { localStorage.setItem('mpNoTrack', '1'); } catch (e) {}
+    $('password').value = ''; view(true); refresh();
+  } catch (x) { $('loginErr').textContent = x.status === 400 ? '이메일이나 비밀번호가 맞지 않아요.' : '로그인하지 못했어요. 잠시 후 다시 해주세요.'; }
+  $('enter').disabled = false;
+});
+$('logout').onclick = () => { keep(null); data = null; view(false); };
+
+/* ── 화면 ── */
+async function refresh() {
+  const my = ++seq, days = +$('range').value, to = todayKST();
+  document.querySelectorAll('#unit button').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === unit));
+  $('stats').classList.add('busy'); $('err').textContent = '';
+  try { const d = await load(iso(to - (days - 1) * DAY), iso(to), unit); if (my === seq) { data = d; draw(); } }
+  catch (x) {
+    if (my !== seq) return;
+    if (x.message === 'auth') { keep(null); view(false); $('loginErr').textContent = '로그인이 만료됐어요. 다시 로그인해 주세요.'; }
+    else $('err').textContent = x instanceof TypeError ? '인터넷 연결을 확인하고 새로고침해 주세요.' : x.message;
+  } finally { if (my === seq) $('stats').classList.remove('busy'); }
+}
+const name = d => { const [y, m, day] = d.split('-').map(Number); return unit === 'month' ? y + '년 ' + m + '월' : m + '/' + day + (unit === 'week' ? ' 주' : ''); };
+function change(a, b, point) {
+  if (!b && !point) return '지난 기간 기록 없음';
+  const v = point ? a - b : (a - b) / b * 100, t = Math.abs(v).toFixed(point ? 1 : 0) + (point ? '%p' : '%');
+  return '지난 기간보다 ' + (Math.abs(v) < .05 ? '변화 없음' : t + (v > 0 ? ' 늘었어요' : ' 줄었어요'));
+}
+function draw() {
+  const t = data.total, p = data.prev, r = pct(t.conv, t.visits);
+  $('tiles').innerHTML = [
+    ['방문', n(t.visits), change(t.visits, p.visits)],
+    ['상담 전환', n(t.conv), change(t.conv, p.conv)],
+    ['전환율', r.toFixed(1) + '%', p.visits ? change(r, pct(p.conv, p.visits), true) : '지난 기간 기록 없음'],
+    ['상담 신청 접수', n(t.form), change(t.form, p.form)]
+  ].map(x => `<div class="card"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');
+  bars('acts', [['카톡 상담', t.kakao], ['전화 걸기', t.tel], ['네이버 예약', t.booking], ['상담 신청 접수', t.form],
+    ['상담창 열기', t.consult_open, 1], ['플레이스·지도 보기', t.place, 1], ['내 몸 알아보기', t.check, 1]].map(a => ({ k: a[0], v: a[1], soft: a[2], note: n(a[1]) })));
+  for (const id of ['sources', 'pages', 'devices'])
+    bars(id, data[id].filter(x => x.visits || x.conv).map(x => ({ k: x.k, v: x.visits, note: `${n(x.visits)} · 전환 ${n(x.conv)}` })));
+  $('tbody').innerHTML = data.series.slice().reverse().map(s => `<tr><td>${name(s.d)}</td>` +
+    [n(s.visits), n(s.conv), s.visits ? pct(s.conv, s.visits).toFixed(1) + '%' : '-', n(s.form), n(s.kakao), n(s.tel), n(s.booking)].map(x => `<td>${x}</td>`).join('') + '</tr>').join('');
+  charts();
+}
+function bars(id, rows) {
+  const max = Math.max(1, ...rows.map(r => r.v));
+  $(id).innerHTML = rows.length ? rows.map(r => `<div class="row${r.soft ? ' soft' : ''}"><span>${esc(r.k)}</span><em>${r.note}</em><div class="track"><i style="width:${r.v / max * 100}%"></i></div></div>`).join('') : '<p class="sub">아직 기록이 없어요.</p>';
+}
+function charts() {
+  if (!data) return;
+  line('trend', [{ k: '방문', c: 'var(--visit)', f: s => s.visits }, { k: '상담 전환', c: 'var(--conv)', f: s => s.conv }], n);
+  line('rate', [{ k: '전환율', c: 'var(--conv)', f: s => s.visits ? pct(s.conv, s.visits) : 0 }], v => (+v).toFixed(1).replace(/\.0$/, '') + '%');
+}
+function line(id, sets, fmt) {
+  const box = $(id), S = data.series, W = Math.max(260, box.clientWidth), H = 220, L = 46, R = 14, T = 12, B = 28;
+  const top = Math.max(...S.flatMap(s => sets.map(k => k.f(s))), 1), pow = 10 ** Math.floor(Math.log10(top / 4)) || 1;
+  const step = Math.max(1, [1, 2, 2.5, 5, 10].map(m => m * pow).find(v => v * 4 >= top)), max = step * Math.ceil(top / step);
+  const x = i => S.length < 2 ? (L + W - R) / 2 : L + i * (W - L - R) / (S.length - 1), y = v => T + (H - T - B) * (1 - v / max);
+  let g = '';
+  for (let v = 0; v <= max + 1e-9; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e3da"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  const every = Math.ceil(S.length / Math.max(2, Math.floor((W - L) / 84)));
+  S.forEach((s, i) => { if ((S.length - 1 - i) % every === 0) g += `<text x="${Math.min(x(i), W - 30)}" y="${H - 6}" text-anchor="middle">${name(s.d)}</text>`; });
+  for (const k of sets) {
+    const pts = S.map((s, i) => x(i) + ',' + y(k.f(s)));
+    g += `<polyline points="${pts.join(' ')}" fill="none" stroke="${k.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const e = S.length - 1; g += `<circle cx="${x(e)}" cy="${y(k.f(S[e]))}" r="4.5" fill="${k.c}" stroke="#fff" stroke-width="2"/>`;
+  }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${sets.map(k => k.k).join(', ')} 추이. 숫자는 아래 기간별 상세 표에 있어요.">${g}<line class="x" y1="${T}" y2="${H - B}" stroke="#8b938d" visibility="hidden"/></svg><div class="tip" hidden></div>`;
+  const tip = box.querySelector('.tip'), cross = box.querySelector('.x');
+  box.onpointermove = box.onpointerdown = e => {
+    const px = e.clientX - box.getBoundingClientRect().left, i = S.length < 2 ? 0 : Math.max(0, Math.min(S.length - 1, Math.round((px - L) / (W - L - R) * (S.length - 1))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${name(S[i].d)}</b><br>` + sets.map(k => `${k.k} ${fmt(k.f(S[i]))}`).join('<br>'); tip.hidden = false;
+    tip.style.left = Math.max(0, x(i) + (x(i) > W / 2 ? -tip.offsetWidth - 12 : 12)) + 'px';
+  };
+  box.onpointerleave = () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); };
+}
+$('unit').onclick = e => { const b = e.target.closest('button'); if (b) { unit = b.dataset.u; refresh(); } };
+$('range').onchange = refresh; $('refresh').onclick = refresh;
+$('csv').onclick = () => {
+  if (!data) return;
+  const rows = [['기간 시작', '방문', '상담 전환', '전환율(%)', '상담 신청', '카톡', '전화', '네이버 예약'], ...data.series.map(s => [s.d, s.visits, s.conv, pct(s.conv, s.visits).toFixed(1), s.form, s.kakao, s.tel, s.booking])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.join(',')).join('\r\n')], { type: 'text/csv' }));
+  a.download = '망포점_통계_' + data.series[0].d + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+let rt; const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(charts, 80); }); ro.observe($('stats'));
+$('range').value = '30';
+if (!base || !C.key) { view(false); $('enter').disabled = true; $('loginErr').textContent = '통계 저장소가 아직 연결되지 않았어요.'; }
+else if (auth) { view(true); refresh(); } else view(false);
+}
+</script>
+</body>
+</html>
