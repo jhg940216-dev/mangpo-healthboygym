@@ -14,6 +14,12 @@ var CONFIG = {
 };
 var CENTER = '헬스보이짐앤필라걸 망포점';
 
+/* 관리자 통계(/admin.html)용 전환 추적 불러오기 */
+window.mpq = window.mpq || [];
+['assets/stats-config.js', 'assets/analytics.js'].forEach(function(src){
+  var s = document.createElement('script'); s.src = src; s.async = false; document.head.appendChild(s);
+});
+
 /* ----- 아래는 수정하지 않아도 됩니다 ----- */
 (function(){
   var doc = document, root = doc.documentElement;
@@ -208,7 +214,7 @@ var CENTER = '헬스보이짐앤필라걸 망포점';
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ back.classList.add('on'); panel.classList.add('on'); }); });
     root.style.overflow = 'hidden';
     setTimeout(function(){ var f = $('.qc-chip', panel); f && f.focus(); }, 300);
-    track('consult_open', pick.purpose);
+    track('consult_open', pick.purpose); window.mpq.push('consult_open');
   }
   function closeConsult(){
     back.classList.remove('on'); panel.classList.remove('on'); root.style.overflow = '';
@@ -237,7 +243,7 @@ var CENTER = '헬스보이짐앤필라걸 망포점';
     if (name) lines.push('• 성함: ' + name);
     if (phone) lines.push('• 연락처: ' + phone);
     var text = lines.join('\n');
-    track('consult_send', pick.purpose);
+    track('consult_send', pick.purpose); window.mpq.push('kakao');
     var win = null;
     if (ready(CONFIG.KAKAO_URL)) { try { win = window.open(CONFIG.KAKAO_URL, '_blank'); if (win) win.opener = null; } catch(e){} }
     var old = $('.qc-fb', panel); if (old) old.remove();
