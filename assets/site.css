@@ -55,7 +55,7 @@ h1,h2,h3,h4{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
   .gn-links,.gn-in>.gn-cta{display:none}
   .gn-in>.gn-m{display:inline-flex;margin-left:auto;margin-right:-8px}
   .gn-btn{display:block}
-  .gn-sheet{display:block;position:fixed;left:0;right:0;top:52px;height:calc(100vh - 52px);height:calc(100dvh - 52px);background:rgba(255,253,249,.98);padding:18px 40px 40px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility .3s;overflow:auto}
+  .gn-sheet{display:block;position:fixed;left:0;right:0;top:52px;height:calc(100vh - 52px);height:calc(100dvh - 52px);background:#FFFDF9;padding:18px 40px 40px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility .3s;overflow:auto}
   .gn[data-open="true"]{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,253,249,.98)}
   .gn[data-open="true"] .gn-sheet{opacity:1;visibility:visible;transform:none}
   .gn-sheet a{display:block;font-size:27px;font-weight:600;color:var(--ink);padding:9px 0;letter-spacing:-.02em}
@@ -378,6 +378,16 @@ br.mb{display:none}
 @media(max-width:734px){
   .links-one{gap:0 12px!important}
   .links-one .more{font-size:13.5px}
-  .faq summary{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:22px 36px 22px 0}
+  .faq summary{font-size:16px;padding:22px 36px 22px 0}
   .gf-biz span:first-child{flex-basis:100%}
 }
+
+/* ---------- 모바일 점검 12/22 ---------- */
+@media(max-width:345px){.intro h1 .nw{white-space:normal}}
+@media(max-width:480px){.ts-big .intro h1 .nw{white-space:normal}.ts-big .gn-in{gap:6px}}
+@media(max-width:375px){.ts-big .gn-in{padding:0 12px;gap:3px}}
+@media(max-width:480px){.links-one{flex-wrap:wrap!important}}
+dt.ba-wait:has(+ dd .coach-ba:empty),dd.ba-wait:has(.coach-ba:empty){display:none}
+.tt-hint{display:none}
+@media(max-width:640px){.tt-hint{display:block;margin:10px 0 0;font-size:14px;color:var(--ink3)}}
+@media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)!important}}

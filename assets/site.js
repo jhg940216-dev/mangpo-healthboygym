@@ -80,7 +80,7 @@ window.mpq = window.mpq || [];
       doc.body.classList.toggle('gn-lock', o);
     };
     burger.addEventListener('click', function(){ setMenu(gn.dataset.open !== 'true'); });
-    gn.addEventListener('click', function(e){ if (e.target.closest('.gn-sheet a, .gn-sheet button')) setMenu(false); });
+    gn.addEventListener('click', function(e){ if (!e.target.closest('.ts-box') && e.target.closest('.gn-sheet a, .gn-sheet button')) setMenu(false); });
     doc.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
     window.addEventListener('resize', function(){ if (innerWidth > 833) setMenu(false); });
   }
@@ -273,6 +273,7 @@ window.mpq = window.mpq || [];
   var tsLabel, tsMinus, tsPlus;
   function applySize(){
     root.style.zoom = LEVELS[idx] === 1 ? '' : String(LEVELS[idx]);
+    root.classList.toggle('ts-big', idx >= 2);
     if (tsLabel) tsLabel.textContent = NAMES[idx];
     if (tsMinus) tsMinus.disabled = idx === 0;
     if (tsPlus) tsPlus.disabled = idx === LEVELS.length - 1;
@@ -284,6 +285,8 @@ window.mpq = window.mpq || [];
 .ts-box button{min-width:44px;height:40px;padding:0 10px;border-radius:999px;border:0;background:#F0EBE1;color:#1F2620;font-weight:700;cursor:pointer;line-height:1;font-family:inherit}\
 .ts-box button:disabled{opacity:.35;cursor:default}.ts-box .ts-t{display:none}.ts-box .ts-m{font-size:14px}.ts-box .ts-p{font-size:17px}\
 @media(max-width:600px){.ts-box{left:10px;bottom:10px;padding:4px}.ts-box span em{display:none}.ts-box button{min-width:40px;height:36px}.ts-box.ts-c span,.ts-box.ts-c .ts-m,.ts-box.ts-c .ts-p{display:none}.ts-box.ts-c .ts-t{display:block;font-size:15px;min-width:44px;height:44px;background:transparent}}\
+.ts-box.ts-in{position:static;display:flex;width:max-content;margin:22px 0 0;padding:5px;background:#F0EBE1;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}\
+.ts-box.ts-in .ts-m,.ts-box.ts-in .ts-p{min-width:48px;height:44px;background:#FFFDF9}\
 @media print{.ts-box{display:none}}';
   doc.head.appendChild(tcss);
   var box = doc.createElement('div');
@@ -293,12 +296,20 @@ window.mpq = window.mpq || [];
   if (small()) box.classList.add('ts-c');
   box.addEventListener('click', function(e){
     if (e.target.closest('.ts-t')) box.classList.remove('ts-c');
-    clearTimeout(box._t); box._t = setTimeout(function(){ if (small()) box.classList.add('ts-c'); }, 6000);
+    clearTimeout(box._t); box._t = setTimeout(function(){ if (small() && !box.classList.contains('ts-in')) box.classList.add('ts-c'); }, 6000);
   });
   tsLabel = $('em', box); tsMinus = $('.ts-m', box); tsPlus = $('.ts-p', box);
   tsMinus.onclick = function(){ if (idx > 0) { idx--; applySize(); } };
   tsPlus.onclick = function(){ if (idx < LEVELS.length - 1) { idx++; applySize(); } };
-  doc.body.appendChild(box); applySize();
+  /* 모바일: 화면을 가리지 않게 메뉴(≡) 안에 넣고, PC: 왼쪽 아래에 띄우기 */
+  var tsSub = $('.gn-sheet .gn-sheet-sub');
+  var placeBox = function(){
+    var inMenu = !!tsSub && matchMedia('(max-width:833px)').matches;
+    box.classList.toggle('ts-in', inMenu);
+    if (inMenu) { box.classList.remove('ts-c'); if (box.parentNode !== tsSub.parentNode) tsSub.parentNode.insertBefore(box, tsSub); }
+    else { if (small()) box.classList.add('ts-c'); if (box.parentNode !== doc.body) doc.body.appendChild(box); }
+  };
+  placeBox(); window.addEventListener('resize', placeBox); applySize();
 
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();
